@@ -177,18 +177,63 @@ canvas.onpointermove = event => {
 canvas.onlostpointercapture = () => { drag = null; };
 render(gaussianMixture);
 
-// The coffee menu demonstrates a comparison, without collecting visitor choices.
-const addSize = $('#toggle');
-const firstPrompt = $('#explain').textContent;
-addSize.addEventListener('click', () => {
-  const added = $('#grande').hidden;
-  $('#grande').hidden = !added;
-  addSize.setAttribute('aria-expanded', String(added));
-  addSize.textContent = added ? '− Remove Grande' : '+ Add Grande';
-  $('#explain').textContent = added
-    ? 'Venti gives you 4 fl oz more than Grande for the same $5. If adding Grande makes more people choose Venti, that’s the decoy effect.'
-    : firstPrompt;
+// Keep both picks in memory on this page. No storage, analytics or network requests.
+const coffee = $('#coffee');
+const question = $('#question');
+const promptLine = $('#prompt');
+const menuChoices = $('.coffee-menu');
+const restart = $('#restart');
+const initialQuestion = question.textContent;
+const initialPrompt = promptLine.textContent;
+let firstPick;
+
+function setRound(round, title, text) {
+  coffee.dataset.round = round;
+  $('#step').textContent = round === 3 ? 'Your comparison' : 'Choice ' + round + ' of 2';
+  question.textContent = title;
+  promptLine.textContent = text;
+  $('#grande').hidden = round === 1;
+  menuChoices.hidden = round === 3;
+  $('#comparison').hidden = round !== 3;
+  restart.hidden = round === 1;
+  $('#price-note').hidden = round !== 1;
+  question.focus({preventScroll:true});
+  const box = coffee.getBoundingClientRect();
+  if (box.top < $('header').offsetHeight || box.bottom > innerHeight) {
+    coffee.scrollIntoView({block:'center'});
+  }
+}
+
+menuChoices.addEventListener('click', event => {
+  const cup = event.target.closest('button');
+  if (!cup || menuChoices.hidden || event.detail > 1) return;
+  if (!firstPick) {
+    firstPick = cup.value;
+    setRound(2, 'What would you order now?', 'This menu adds a Grande. Pick again, even if you’d keep the same size.');
+    return;
+  }
+  const secondPick = cup.value;
+  const summary = firstPick === secondPick
+    ? 'You picked ' + firstPick + ' both times.'
+    : 'You switched from ' + firstPick + ' to ' + secondPick + '.';
+  let insight;
+  if (secondPick === 'Grande') {
+    insight = 'You chose the new size. Someone else might see the Grande and decide that 4 more ounces for 25¢ makes the Venti worth it.';
+  } else if (firstPick === secondPick) {
+    insight = 'The Grande gave you a new price to compare, and your choice stayed the same. In my flight study, I tested whether a third ticket changed how often people chose a fully offset flight.';
+  } else if (secondPick === 'Venti') {
+    insight = 'Did you go from “Is it worth another $2?” to “Why not spend 25¢ more?” In my flight study, I tested whether a third ticket could shift a similar decision.';
+  } else {
+    insight = 'You chose the smaller cup. The Venti costs just 25¢ more than the Grande, and the Tall still saves you $2. Which price gap mattered more to you?';
+  }
+  $('#insight').textContent = insight;
+  setRound(3, summary, 'The Venti still costs $6. Which size did you compare it with?');
 });
+function resetCoffee() {
+  firstPick = null;
+  setRound(1, initialQuestion, initialPrompt);
+}
+restart.addEventListener('click', resetCoffee);
 
 // Retrospective approval simulation for the LendingClub 2014 cohort.
 // Each grid uses its own denominator, either charge-offs or fully repaid loans.
@@ -225,8 +270,8 @@ rates.forEach(button => button.addEventListener('click', () => selectRate(button
 selectRate('80%');
 
 const figures = [
+  [coffee, 'Coffee choices'],
   [canvas, 'Gaussian mixture'],
-  [$('#coffee'), 'The decoy effect'],
   [$('#loans'), 'Credit risk']
 ];
 let figureIndex = 0;
@@ -235,17 +280,24 @@ function showFigure(index) {
   figures.forEach(([element], i) => { element.hidden = i !== figureIndex; });
   $('#caption').textContent = figures[figureIndex][1];
   $('.fig').textContent = 'Fig. 0'+(figureIndex+1);
-  if (figureIndex !== 1 && location.hash === '#coffee') {
+  if (['#coffee', '#gaussian', '#loans'].includes(location.hash) &&
+      location.hash !== '#' + figures[figureIndex][0].id) {
     history.replaceState(null, '', location.pathname + location.search + '#top');
   }
 }
 $('#prev').onclick = () => showFigure(figureIndex - 1);
 $('#next').onclick = () => showFigure(figureIndex + 1);
 function followFigureLink() {
-  if (location.hash !== '#coffee') return;
-  showFigure(1);
-  $('#coffee').scrollIntoView({block:'center'});
-  addSize.focus({preventScroll:true});
+  const index = figures.findIndex(([element]) => '#' + element.id === location.hash);
+  if (index === -1) return;
+  showFigure(index);
+  figures[index][0].scrollIntoView({block:'center'});
+  [question, canvas, $('.rate button[aria-pressed="true"]')][index].focus({preventScroll:true});
 }
+$('article a[href="#coffee"]').addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  showFigure(0);
+  resetCoffee();
+});
 window.addEventListener('hashchange',followFigureLink);
 followFigureLink();

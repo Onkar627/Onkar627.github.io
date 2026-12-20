@@ -41,9 +41,9 @@
 }
 </script>
 
-<link rel="stylesheet" href="style.css?v=coffee1">
+<link rel="stylesheet" href="style.css?v=latte2">
 <noscript><style>.landscape,.extra[href="#coffee"]{display:none}.hero{display:block}</style></noscript>
-<script src="portfolio.js?v=coffee1" defer></script>
+<script src="portfolio.js?v=latte2" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -73,7 +73,7 @@
       <div class="status"><span>Open to roles in 2027</span><span><svg><use href="#pin"/></svg>Singapore</span></div>
       <h1>Onkar<br>Mahapatra<span>.</span></h1>
       <p class="role">Data Science &amp; Machine Learning</p>
-      <p class="bio">I’m pursuing an MSc in Statistics at the National University of Singapore. My work spans credit risk, consumer choice and computer vision.</p>
+      <p class="bio">I’m pursuing an MSc in Statistics at the National University of Singapore. My work spans behavioural choice modelling, credit risk and computer vision.</p>
       <div class="actions">
         <a href="#projects" class="btn primary">View projects <svg class="down"><use href="#arrow"/></svg></a>
         <a href="https://github.com/Onkar627" aria-label="GitHub" title="GitHub"><svg><use href="#github"/></svg></a>
@@ -83,61 +83,43 @@
     </div>
     <figure class="landscape">
       <div class="scene">
-        <canvas width="1260" height="880" aria-label="Gaussian mixture surface. Drag or use left and right arrow keys to rotate." tabindex="0" role="img"></canvas>
-        <div class="option" id="coffee" hidden>
-          <div class="label">Starbucks cup sizes · Hypothetical prices</div>
-          <h2>Which coffee would you order?</h2>
-          <svg class="coffee-defs" aria-hidden="true">
-            <defs>
-              <linearGradient id="paper">
-                <stop stop-color="#d2d9ee"/><stop offset=".28" stop-color="white"/>
-                <stop offset=".58" stop-color="#f7f8ff"/><stop offset="1" stop-color="#b4c2e1"/>
-              </linearGradient>
-              <linearGradient id="sleeve">
-                <stop stop-color="#1b3296"/><stop offset=".32" stop-color="#375efa"/>
-                <stop offset=".72" stop-color="#2449e9"/><stop offset="1" stop-color="#152990"/>
-              </linearGradient>
-              <linearGradient id="lid">
-                <stop stop-color="#101a32"/><stop offset=".3" stop-color="#465577"/>
-                <stop offset=".8" stop-color="#182644"/><stop offset="1" stop-color="#0e1731"/>
-              </linearGradient>
-              <symbol id="cup" viewBox="0 0 100 144" preserveAspectRatio="none">
-                <ellipse cx="52" cy="138" rx="37" ry="5" fill="#dce2f5"/>
-                <path d="M7 20 18 133Q50 143 82 133L93 20Z" fill="url(#paper)" stroke="#a6b3d4" stroke-width=".7"/>
-                <path d="M7 20Q50 32 93 20L92 28Q50 38 8 28Z" fill="#182644" opacity=".13"/>
-                <path d="M9 49Q50 59 91 49L85 104Q50 113 15 104Z" fill="url(#sleeve)"/>
-                <g fill="none" stroke="#fff" stroke-width="1.3">
-                  <path d="M12 74C34 93 38 54 59 71S78 77 89 70"/>
-                  <path d="M12 78C34 97 38 58 59 75S78 81 88 74"/>
-                  <path d="M13 82C34 101 38 62 59 79S78 85 88 78"/>
-                  <path d="M13 86C34 105 38 66 59 83S78 89 87 82"/>
-                </g>
-                <path d="M8 8Q49 -1 92 8L95 17 98 19V23Q50 34 2 23V19L5 17Z" fill="url(#lid)"/>
-                <ellipse cx="50" cy="8" rx="42" ry="5.5" fill="#263451" stroke="#566582" stroke-width="1"/>
-                <path d="M5 17Q50 26 95 17" stroke="#687392" stroke-width="1.2"/>
-              </symbol>
-            </defs>
-          </svg>
-          <ul class="coffee-menu" aria-label="Illustrative hot coffee menu">
-            <li style="--h:75%;--w:87%">
-              <svg aria-hidden="true"><use href="#cup"/></svg>
-              <strong>Tall</strong><span>12 fl oz</span><b>$4</b>
-            </li>
-            <li id="grande" style="--h:88%;--w:94%" hidden>
-              <svg aria-hidden="true"><use href="#cup"/></svg>
-              <strong>Grande</strong><span>16 fl oz</span><b>$5</b>
-            </li>
-            <li style="--h:100%;--w:100%">
-              <svg aria-hidden="true"><use href="#cup"/></svg>
-              <strong>Venti</strong><span>20 fl oz</span><b>$5</b>
-            </li>
-          </ul>
-          <p id="explain" aria-live="polite">Would you pay an extra dollar for a Venti? Make your choice, then add the middle size.</p>
+        <section class="option" id="coffee" aria-labelledby="question">
+          <div class="quiz-heading">
+            <div class="label"><span id="step">Choice 1 of 2</span><span class="progress" aria-hidden="true"></span></div>
+            <h2 id="question" aria-describedby="prompt" tabindex="-1">Which latte would you order?</h2>
+            <p id="prompt">Imagine you’re at Starbucks. Pick a cup to begin.</p>
+          </div>
+          <div class="coffee-menu" role="group" aria-labelledby="question" aria-describedby="prompt">
+            <button type="button" value="Tall" class="cup" style="--height:77%;--width:93%">
+              <span class="drink"><img src="latte.webp" width="480" height="720" alt=""></span>
+              <span class="capacity">12 fl oz</span>
+              <span class="cup-caption">Tall <b>$4.00</b></span>
+            </button>
+            <button type="button" value="Grande" class="cup" id="grande" style="--height:89%;--width:97%" hidden>
+              <span class="drink"><img src="latte.webp" width="480" height="720" alt=""></span>
+              <span class="capacity">16 fl oz</span>
+              <span class="cup-caption">Grande <b>$5.75</b></span>
+            </button>
+            <button type="button" value="Venti" class="cup" style="--height:100%;--width:100%">
+              <span class="drink"><img src="latte.webp" width="480" height="720" alt=""></span>
+              <span class="capacity">20 fl oz</span>
+              <span class="cup-caption">Venti <b>$6.00</b></span>
+            </button>
+          </div>
+          <div id="comparison" hidden>
+            <div class="gaps">
+              <div><span>Venti vs Tall</span><b>+$2.00</b><small>for 8 extra fl oz</small></div>
+              <div><span>Venti vs Grande</span><b>+25¢</b><small>for 4 extra fl oz</small></div>
+            </div>
+            <p id="insight"></p>
+          </div>
           <div class="demo-actions">
-            <button id="toggle" aria-expanded="false" aria-controls="grande">+ Add Grande</button>
+            <span id="price-note">Starbucks sizes · Illustrative prices</span>
+            <button type="button" id="restart" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.4 7"/></svg>Start over</button>
             <a href="#choice" class="extra">My flight study <svg><use href="#arrow"/></svg></a>
           </div>
-        </div>
+        </section>
+        <canvas id="gaussian" hidden width="1260" height="880" aria-label="Gaussian mixture surface. Drag or use left and right arrow keys to rotate." tabindex="0" role="img"></canvas>
         <div class="option" id="loans" hidden>
           <div class="label">LendingClub · 2014 simulation</div>
           <h2>Who gets turned away?</h2>
@@ -151,7 +133,7 @@
         </div>
       </div>
       <figcaption>
-        <div aria-live="polite" aria-atomic="true"><span class="fig">Fig. 01</span> <span id="caption">Gaussian mixture</span></div>
+        <div aria-live="polite" aria-atomic="true"><span class="fig">Fig. 01</span> <span id="caption">Coffee choices</span></div>
         <div class="controls">
           <button aria-label="Previous figure" id="prev"><svg class="left"><use href="#arrow"/></svg></button>
           <button aria-label="Next figure" id="next"><svg><use href="#arrow"/></svg></button>
@@ -214,9 +196,12 @@
   <section class="wrap block split" id="about">
     <h2>About me</h2>
     <div>
-      <p class="statement">I’m curious about how people make decisions.</p>
-      <p>At NUS, I studied how the options we see can change what we choose. Imagine deciding between a cheaper flight and one that offsets all its emissions. Would you be more likely to pay for the full offset if a third flight cost just as much but offset only half?</p>
-      <p style="margin-top: 1em">For my credit risk project, I tested stricter lending rules on past loans. How many defaults could a lender have avoided? How many borrowers who repaid in full would have been turned away?</p>
+      <p class="statement">I use statistics to study the psychology of choice.</p>
+      <div class="about-copy">
+        <p>Two travellers can book the same flight for different reasons. One might care most about the fare. The other might be willing to pay more to offset the flight’s emissions.</p>
+        <p>At NUS, I modelled how travellers weigh price against carbon offsets. I tested whether a third fare could change which of two flights they preferred, even when they passed over that new fare. I also designed an eye-tracking experiment to see which details catch their attention as they compare flights.</p>
+        <p>In my credit risk project, I asked how many defaults a lender could avoid by approving fewer loans. I also checked how many people who repaid in full would have been turned away.</p>
+      </div>
       <h3 id="education" class="label">Education</h3>
       <div class="school"><strong>MSc in Statistics</strong><span class="date">Aug 2025 – May 2027 (expected)</span></div>
       <p>National University of Singapore · 4.1/5</p>
@@ -286,13 +271,14 @@
     <div class="label">BeCoS Lab · NUS · 2025–26</div>
     <h2>How travellers choose</h2>
     <p class="statement">Can an option you pass over change the one you pick?</p>
-    <h3>The decoy effect, over coffee</h3>
-    <p>Imagine a menu with Starbucks cup sizes and hypothetical prices. A Tall costs $4 and a Venti costs $5. Now add a $5 Grande. The Venti gives you four more fluid ounces than the Grande for the same price, while the Tall is still cheaper.</p>
-    <p>If adding the Grande increases the share of customers who choose the Venti, that’s the <b>decoy effect</b>. The comparison changes even though the Venti itself stays the same.</p>
-    <h3>From coffee to carbon offsets</h3>
-    <p>At NUS, I studied a similar comparison between flights. A ticket with a full carbon offset played the role of the Venti. The decoy ticket cost just as much but offset fewer emissions. Could that comparison persuade someone to choose the fully offset flight over a cheaper ticket?</p>
+    <h3>Is the bigger coffee worth it?</h3>
+    <p>Imagine ordering a latte at Starbucks. With a $4 Tall and a $6 Venti, you might ask, “Do I want to spend <b>$2 more</b> for a bigger coffee?” Now add a $5.75 Grande. You might find yourself thinking, “For <b>25¢ more</b>, why wouldn’t I get the Venti?”</p>
+    <p>These prices are illustrative. The Grande gives you a new comparison even if you never order it. To see whether it makes the Venti more popular, we’d compare the share of people who pick the Venti on each menu.</p>
+    <h3>From coffee to flights</h3>
+    <p>In my study at NUS, travellers compared a cheaper ticket with one that offset all of the flight’s emissions. A third ticket cost just as much as the fully offset flight while offsetting less.</p>
+    <p>That third ticket is a <b>decoy</b>. The Grande still saves you 25¢. The decoy ticket saves you nothing. If adding it makes more travellers choose the fully offset ticket, that’s the <b>decoy effect</b>.</p>
     <h3>How I measured the effect</h3>
-    <p>I analysed <b>11,268 flight choices from 3,756 respondents</b> in Singapore, Germany, India, China and the United States. I fitted two multinomial logit models in Python for each country. This let me compare how the decoy influenced travellers’ choices across countries.</p>
+    <p>I analysed <b>11,268 flight choices from 3,756 respondents</b> in Singapore, Germany, India, China and the United States. To compare how strongly travellers responded to the decoy, I fitted two multinomial logit models for each country.</p>
     <p>The first model used ticket price and the share of emissions offset. The second added a variable that captured when one flight offered a larger offset at the same or a lower price, following <a href="https://doi.org/10.1509/jmkr.48.4.767">Rooderkerk et al. (2011)</a>. I then checked which model came closer to the share of travellers who actually chose the fully offset ticket.</p>
     <h3>What changed across countries?</h3>
     <p>Adding the decoy measure improved model fit in all five countries (likelihood-ratio tests, p &lt; 0.001). Across countries, it reduced the average error in the predicted share choosing the fully offset flight by <b>56%</b> in the original sample.</p>
