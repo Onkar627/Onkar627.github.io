@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onkar Mahapatra</title>
-<meta name="description" content="Onkar (Om) Mahapatra, MSc Statistics at the National University of Singapore. Credit risk, discrete choice and machine learning models, tested on data they have never seen. Open to data science, analytics and risk roles from 2027.">
+<meta name="description" content="Onkar Mahapatra, MSc Statistics at the National University of Singapore. Credit risk, discrete choice and machine learning models, tested on data they have never seen. Open to data science, analytics and risk roles from 2027.">
 <meta name="author" content="Onkar Mahapatra">
 <link rel="canonical" href="https://onkar627.github.io/">
 <meta property="og:type" content="profile">
@@ -14,12 +14,12 @@
 <meta property="og:image" content="https://onkar627.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Onkar Mahapatra: data science, statistics and risk analytics. A bar chart of loan charge-off rates rising across ten risk deciles.">
+<meta property="og:image:alt" content="Onkar Mahapatra: statistics, data science and risk analytics.">
 <meta property="profile:first_name" content="Onkar">
 <meta property="profile:last_name" content="Mahapatra">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0e18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0d1019" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,6 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Onkar Mahapatra",
-  "alternateName": "Om Mahapatra",
   "url": "https://onkar627.github.io/",
   "email": "mailto:onkar.mahapatra@u.nus.edu",
   "description": "MSc Statistics student at the National University of Singapore building credit risk, discrete choice and machine learning models.",
@@ -44,243 +43,277 @@
 </script>
 <style>
 @font-face{font-family:"Spectral";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/spectral-400.woff2) format("woff2")}
+@font-face{font-family:"Spectral";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/spectral-400-italic.woff2) format("woff2")}
 @font-face{font-family:"Spectral";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/spectral-500.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-greek.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
 
-/* Journal-article system: white paper, ink, one ultramarine accent; Spectral for display, Inter for reading and UI */
-:root{color-scheme:light dark;--bg:#fff;--ink:#14110f;--mut:#5b5f6d;--rule:#e3e4ea;--acc:#1d2bd8;--on-acc:#fff;--band:#1d2bd8;
+/* Formal system: white paper, near-black ink, one deep royal blue; Spectral for headings, Inter for text */
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5b6170;--rule:#e5e7ec;--acc:#1f3c88;--acc2:#162d6a;--on:#fff;--band:#14254f;
   --serif:"Spectral",Georgia,"Times New Roman",serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mut:light-dark(#5b5f6d,#a6a9ba);
-  --rule:light-dark(#e3e4ea,#262a3d);--acc:light-dark(#1d2bd8,#959fff);--on-acc:light-dark(#fff,#0d0e18);--band:light-dark(#1d2bd8,#1a24ad)}}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#fff,#0d1019);--ink:light-dark(#15171c,#e8eaf1);--mut:light-dark(#5b6170,#a3a9ba);
+  --rule:light-dark(#e5e7ec,#252b3b);--acc:light-dark(#1f3c88,#a6b8ff);--acc2:light-dark(#162d6a,#c3d0ff);--on:light-dark(#fff,#0d1019);--band:light-dark(#14254f,#111b3a)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip;font-feature-settings:"ss01" off}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);overflow-x:clip}
 a{color:var(--acc);text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
-::selection{background:var(--acc);color:var(--on-acc)}
-.in{max-width:1180px;margin:0 auto;padding-inline:max(20px,4vw,env(safe-area-inset-left,0px))}
-h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);text-wrap:balance}
+::selection{background:var(--acc);color:var(--on)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.4vw,40px);line-height:1.1;letter-spacing:-.01em}
+h3{font-size:clamp(21px,2vw,24px);line-height:1.25}
 p,li,dd{text-wrap:pretty}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;z-index:9;background:var(--bg);padding:8px 12px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(20px,4vw,env(safe-area-inset-left,0px))}
+.sec{padding-block:clamp(64px,9vw,120px);border-bottom:1px solid var(--rule)}
+.sec-head{margin:0 0 clamp(32px,4.5vw,56px)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:12px;z-index:20;background:var(--bg);padding:8px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:4px;border:1px solid var(--acc);background:var(--acc);color:var(--on);font:500 15.5px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn-o{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-o:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <style>
-.top{background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}
-.top .in{display:flex;align-items:center;gap:28px;min-height:64px}
-.me{font:500 19px/1 var(--serif);color:var(--ink);text-decoration:none;margin-right:auto}
-.top nav{display:flex;gap:26px}
-.top nav a{color:var(--mut);text-decoration:none;font-size:15px}
-.top nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:var(--on-acc);font:500 16px/1 var(--sans);text-decoration:none;white-space:nowrap}
-.btn:hover{text-decoration:none;filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
-.btn.ghost:hover{border-color:var(--ink);filter:none}
-.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
-@media (min-width:900px){.top{position:sticky;top:0}}
-@media (max-width:720px){.top nav{display:none}}
+.hd{background:var(--bg);border-bottom:1px solid var(--rule);position:relative;z-index:10}
+.hd .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.brand{font:500 21px/1 var(--serif);color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav{display:flex;gap:30px}
+.nav a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500;padding-block:6px;border-bottom:1.5px solid transparent}
+.nav a:hover,.nav a[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+.menu{display:none;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--ink);font:500 14px/1 var(--sans);cursor:pointer}
+@media (min-width:900px){.hd{position:sticky;top:0}}
+@media (max-width:880px){
+  .menu{display:inline-flex;align-items:center}
+  .nav{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--rule);padding:4px max(20px,4vw) 12px}
+  .nav.open{display:flex}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--rule)}
+  .nav a:last-child{border-bottom:0}
+}
+@media (max-width:560px){.hd .btn{display:none}}
 </style>
-<header class="top">
-  <div class="in">
-    <a class="me" href="#top">Onkar Mahapatra</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="#top">Onkar Mahapatra</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#expertise">Expertise</a>
+      <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn sm ghost" href="Onkar_Mahapatra_CV.pdf">CV (PDF)</a>
+    <a class="btn btn-o sm" href="Onkar_Mahapatra_CV.pdf">Download CV</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
 
-<main>
+<main id="main">
 <style>
-.hero{padding-block:clamp(44px,7vw,96px) clamp(44px,6vw,84px);border-bottom:1px solid var(--rule)}
-.hero .in{display:grid;gap:clamp(40px,5vw,72px);align-items:center}
-h1{font-size:clamp(38px,5vw,54px);line-height:1.04;letter-spacing:-.012em;margin:0}
-.lede{font:400 clamp(20px,2.1vw,24px)/1.45 var(--serif);margin:22px 0 0;max-width:29em}
-.sub{margin:20px 0 0;color:var(--mut);max-width:34em}
-.sub + .sub{margin-top:10px}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:32px 0 0}
-.cta .txt{font-weight:500}
-.fig{margin:0;border-top:2px solid var(--ink);padding-top:14px}
-.fig figcaption{font-size:15px;line-height:1.45;margin:0 0 26px;max-width:34em}
-.fig figcaption b{font-weight:600}
-.plot{position:relative;height:clamp(220px,27vw,300px);margin:0 0 0 40px;container-type:inline-size}
+.hero{padding-block:clamp(56px,9vw,124px) clamp(56px,8vw,108px);border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;gap:52px clamp(48px,7vw,104px);align-items:center}
+h1{font-size:clamp(42px,5.4vw,58px);line-height:1.02;letter-spacing:-.015em}
+.role{font:italic 400 clamp(19px,2vw,23px)/1.4 var(--serif);color:var(--mut);margin:16px 0 0}
+.intro{font-size:clamp(17px,1.55vw,19px);line-height:1.65;margin:30px 0 0;max-width:33em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:38px 0 0}
+.social{display:flex;flex-wrap:wrap;gap:8px 28px;margin:30px 0 0;font-size:15px;font-weight:500}
+.social a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.social a:hover{border-bottom-color:var(--ink)}
+.glance{border:1px solid var(--rule);border-radius:6px;padding:30px 32px 14px}
+.glance h2{font:600 14px/1.2 var(--sans);color:var(--ink);letter-spacing:0;margin:0 0 8px}
+.glance dl{margin:0}
+.glance dl > div{padding:16px 0;border-top:1px solid var(--rule)}
+.glance dt{font-size:13px;color:var(--mut);margin:0 0 3px}
+.glance dd{margin:0;font-size:15.5px;line-height:1.5}
+@media (min-width:960px){.hero .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Onkar Mahapatra</h1>
+      <p class="role">Statistics, data science and risk analytics</p>
+      <p class="intro">I build statistical and machine-learning models and test them on data they have never seen, from loan-level credit risk to consumer choice across five countries.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn btn-o" href="Onkar_Mahapatra_CV.pdf">Download CV</a>
+      </div>
+      <p class="social"><a href="https://www.linkedin.com/in/onkarmahapatra/">LinkedIn</a><a href="https://github.com/Onkar627">GitHub</a></p>
+    </div>
+    <aside class="glance" aria-labelledby="glance-h">
+      <h2 id="glance-h">At a glance</h2>
+      <dl>
+        <div><dt>Based in</dt><dd>Singapore</dd></div>
+        <div><dt>Studying</dt><dd>MSc Statistics, National University of Singapore, graduating May 2027</dd></div>
+        <div><dt>Most recently</dt><dd>Research Assistant, BeCoS Lab, NUS<br>AI Engineer, IndiqAI</dd></div>
+        <div><dt>Open to</dt><dd>Data scientist, data analyst, business analyst and risk roles from 2027</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<style>
+.areas{display:grid;gap:44px 52px}
+.areas article{border-top:1px solid var(--ink);padding-top:24px}
+.areas p{margin:12px 0 0}
+.tools{font-size:14px;color:var(--mut);margin:14px 0 0}
+@media (min-width:860px){.areas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="sec" id="expertise">
+  <div class="wrap">
+    <div class="sec-head"><h2>Expertise</h2></div>
+    <div class="areas">
+      <article>
+        <h3>Credit risk modelling</h3>
+        <p>Probability-of-default models, scorecards, expected-loss estimates and drift monitoring, validated on later years of data.</p>
+        <p class="tools">Python, SQL, XGBoost, scikit-learn</p>
+      </article>
+      <article>
+        <h3>Choice modelling and experiments</h3>
+        <p>Multinomial logit models of consumer decisions, repeated out-of-sample validation and eye-tracking experiment design.</p>
+        <p class="tools">Python, SR Research Experiment Builder, EyeLink</p>
+      </article>
+      <article>
+        <h3>Machine learning and language models</h3>
+        <p>Self-supervised vision models, evaluation of LLM summaries, and speech transcription and speaker-labelling pipelines.</p>
+        <p class="tools">PyTorch, Hugging Face Transformers, Whisper</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.feature{display:grid;gap:44px clamp(44px,5.5vw,80px);align-items:start;padding-bottom:clamp(52px,6.5vw,80px);border-bottom:1px solid var(--rule)}
+.ctx{font-size:14px;color:var(--mut);margin:0 0 10px}
+.feature h3{font-size:clamp(24px,2.6vw,30px);line-height:1.2}
+.desc{margin:16px 0 0;font-size:16.5px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:22px 26px;margin:28px 0 0;padding-top:22px;border-top:1px solid var(--rule)}
+.metrics dt{font:500 clamp(28px,2.8vw,34px)/1.05 var(--serif);color:var(--acc);font-variant-numeric:lining-nums}
+.metrics dd{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--mut)}
+.note{font-size:14px;line-height:1.55;color:var(--mut);margin:22px 0 0;padding-left:14px;border-left:2px solid var(--rule)}
+.links{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0;font-weight:500;font-size:15.5px}
+.chart{margin:0;border:1px solid var(--rule);border-radius:6px;padding:26px 26px 22px}
+.chart-t{font:600 15px/1.4 var(--sans);margin:0}
+.chart-s{font-size:14px;color:var(--mut);margin:4px 0 30px}
+.plot{position:relative;height:clamp(220px,25vw,280px);margin:0 0 0 40px}
 .g{position:absolute;left:0;right:0;border-top:1px dashed var(--rule)}
 .g span{position:absolute;right:calc(100% + 8px);top:0;transform:translateY(-50%);font-size:13px;line-height:1;color:var(--mut);font-variant-numeric:tabular-nums}
 .g.z{border-top:1px solid var(--ink)}
-.bars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,1.1vw,10px)}
+.bars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,1vw,9px)}
 .b{position:relative}
-.b i{position:absolute;left:0;right:0;bottom:0;height:var(--h);background:var(--acc);border-radius:3px 3px 0 0}
+.b i{position:absolute;left:0;right:0;bottom:0;height:var(--h);background:var(--acc);border-radius:2px 2px 0 0}
 .b s{position:absolute;left:50%;bottom:var(--p);width:11px;height:11px;transform:translate(-50%,50%);border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
 .b em{position:absolute;left:50%;bottom:calc(max(var(--h),var(--p)) + 12px);transform:translateX(-50%);font:600 13px/1 var(--sans);font-style:normal;color:var(--ink);white-space:nowrap;display:none}
 .b:first-child em,.b:last-child em{display:block}
-.xa{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,1.1vw,10px);margin:10px 0 0 40px;font-size:13px;color:var(--mut);text-align:center;font-variant-numeric:tabular-nums}
+.xa{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,1vw,9px);margin:10px 0 0 40px;font-size:13px;color:var(--mut);text-align:center;font-variant-numeric:tabular-nums}
 .xl{margin:4px 0 0 40px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:12px}
-.fig .cap{font-size:15px;line-height:1.5;color:var(--mut);margin:20px 0 0;max-width:34em}
-@media (min-width:920px){.hero .in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.chart figcaption{font-size:14px;line-height:1.5;color:var(--mut);margin:20px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
+.cards{display:grid;gap:56px clamp(44px,5.5vw,80px);padding-top:clamp(52px,6.5vw,80px)}
+.card{display:flex;flex-direction:column}
+.card .links{margin-top:auto;padding-top:22px}
+@media (min-width:960px){.feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (min-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="hero" id="top">
-  <div class="in">
-    <div>
-      <h1>Onkar (Om) Mahapatra</h1>
-      <p class="lede">I build statistical and machine-learning models and test them on data they have never seen, from loan-level credit risk to consumer choice across five countries.</p>
-      <p class="sub">MSc Statistics at the National University of Singapore, graduating May 2027. Previously a research assistant at NUS and an AI engineer at IndiqAI.</p>
-      <p class="sub">Open to data scientist, data analyst and business analyst roles from 2027, and to risk roles in banking and finance. Based in Singapore.</p>
-      <p class="cta">
-        <a class="btn" href="mailto:onkar.mahapatra@u.nus.edu">Email me</a>
-        <a class="btn ghost" href="Onkar_Mahapatra_CV.pdf">Download CV</a>
-        <a class="txt" href="https://www.linkedin.com/in/onkarmahapatra/">LinkedIn</a>
-        <a class="txt" href="https://github.com/Onkar627">GitHub</a>
-      </p>
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sec-head"><h2>Selected projects</h2></div>
+
+    <article class="feature">
+      <div>
+        <p class="ctx">Personal project, December 2026</p>
+        <h3>Credit risk modelling on 320,563 LendingClub loans</h3>
+        <p class="desc">An end-to-end probability-of-default pipeline, tested out of time: models were trained on 2011–12 loans, tuned and calibrated on 2013, and scored once on 2014. It includes a weight-of-evidence scorecard, expected-loss estimates, approval simulations, PSI drift monitoring, automated tests and a live React dashboard.</p>
+        <dl class="metrics">
+          <div><dt>0.666</dt><dd>ROC-AUC, against 0.651 for LendingClub’s own sub-grades</dd></div>
+          <div><dt>2.7%</dt><dd>gap between estimated and actual 2014 losses</dd></div>
+          <div><dt>33.4%</dt><dd>of charge-offs screened out at an 80% approval rate, while declining 17.9% of repaid loans</dd></div>
+        </dl>
+        <p class="note">The XGBoost model uses the loan’s interest rate as an input; without it, logistic regression reached 0.649. Loss and approval figures come from the logistic model, and approvals are simulated on loans LendingClub had already funded.</p>
+        <p class="tools">Python, SQL, XGBoost, React</p>
+        <p class="links"><a href="https://onkar627.github.io/Credit-Risk-Modeling/">Live dashboard</a><a href="https://github.com/Onkar627/Credit-Risk-Modeling">Source code</a></p>
+      </div>
+      <figure class="chart">
+        <p class="chart-t">Actual charge-off rate by predicted risk decile</p>
+        <p class="chart-s">2014 hold-out set, 162,570 loans the model never saw in training</p>
+        <div class="plot" role="img" aria-label="Bar chart. The charge-off rate rises steadily from 3.6% in the safest decile to 26.8% in the riskiest, and the model's predictions sit close to each bar.">
+          <div class="g" style="bottom:100%"><span>30%</span></div>
+          <div class="g" style="bottom:66.667%"><span>20%</span></div>
+          <div class="g" style="bottom:33.333%"><span>10%</span></div>
+          <div class="g z" style="bottom:0"><span>0</span></div>
+          <div class="bars">
+            <div class="b" style="--h:11.89%;--p:12.76%" title="Decile 1: 3.6% actual, 3.8% predicted"><i></i><s></s><em>3.6%</em></div>
+            <div class="b" style="--h:21.55%;--p:20.48%" title="Decile 2: 6.5% actual, 6.1% predicted"><i></i><s></s><em>6.5%</em></div>
+            <div class="b" style="--h:27.58%;--p:26.21%" title="Decile 3: 8.3% actual, 7.9% predicted"><i></i><s></s><em>8.3%</em></div>
+            <div class="b" style="--h:34.12%;--p:31.48%" title="Decile 4: 10.2% actual, 9.4% predicted"><i></i><s></s><em>10.2%</em></div>
+            <div class="b" style="--h:39.84%;--p:36.85%" title="Decile 5: 12.0% actual, 11.1% predicted"><i></i><s></s><em>12.0%</em></div>
+            <div class="b" style="--h:44.86%;--p:42.79%" title="Decile 6: 13.5% actual, 12.8% predicted"><i></i><s></s><em>13.5%</em></div>
+            <div class="b" style="--h:54.40%;--p:49.67%" title="Decile 7: 16.3% actual, 14.9% predicted"><i></i><s></s><em>16.3%</em></div>
+            <div class="b" style="--h:61.96%;--p:58.19%" title="Decile 8: 18.6% actual, 17.5% predicted"><i></i><s></s><em>18.6%</em></div>
+            <div class="b" style="--h:71.99%;--p:69.46%" title="Decile 9: 21.6% actual, 20.8% predicted"><i></i><s></s><em>21.6%</em></div>
+            <div class="b" style="--h:89.36%;--p:91.23%" title="Decile 10: 26.8% actual, 27.4% predicted"><i></i><s></s><em>26.8%</em></div>
+          </div>
+        </div>
+        <div class="xa" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+        <p class="xl" aria-hidden="true"><span>Safest tenth</span><span>Riskiest tenth</span></p>
+        <figcaption>Bars show the actual rate and dots the XGBoost model’s average prediction. The riskiest tenth charged off 7.5 times as often as the safest.</figcaption>
+      </figure>
+    </article>
+
+    <div class="cards">
+      <article class="card">
+        <p class="ctx">Research, National University of Singapore, 2025–2026</p>
+        <h3>Decoy effects in carbon-offset flight choices</h3>
+        <p class="desc">Working with Prof. Prateek Bansal, I fitted multinomial logit models to 11,268 flight choices from 3,756 survey respondents in Singapore, Germany, India, China and the United States. Adding a dominance-based attraction variable (Rooderkerk et al., 2011) improved model fit in all five countries (p &lt; 0.001). I also designed and tested a 180-trial eye-tracking experiment for EyeLink with preregistered data-quality checks.</p>
+        <dl class="metrics">
+          <div><dt>56%</dt><dd>lower average error in the predicted share choosing the fully offset flight, in sample</dd></div>
+          <div><dt>+4.1 to 11.7</dt><dd>points of out-of-sample McFadden’s ρ² across the five countries</dd></div>
+        </dl>
+        <p class="note">Validated over 50 repeated 70/30 train–test splits by respondent; the effect was significant in every split.</p>
+        <p class="tools">Python, multinomial logit, EyeLink</p>
+      </article>
+
+      <article class="card">
+        <p class="ctx">NUS ST5229 Deep Learning, April 2026</p>
+        <h3>Attention-guided masking for masked autoencoders</h3>
+        <p class="desc">In a four-person course project, I built the semantic-masking extension. During pretraining, the model hides the 75% of image patches that a vision transformer’s attention ranks highest, instead of random ones. The features it learned were better for classification even though reconstruction loss was higher.</p>
+        <dl class="metrics">
+          <div><dt>+5.66 points</dt><dd>CIFAR-10 linear-probe accuracy, from 40.94% with random masking to 46.60%</dd></div>
+        </dl>
+        <p class="note">Reported at the final epoch rather than the best one, so the test set played no part in choosing it.</p>
+        <p class="tools">PyTorch, Vision Transformer</p>
+        <p class="links"><a href="https://github.com/Onkar627/ST5229-Deep-Learning-Project">Source code</a></p>
+      </article>
     </div>
-    <figure class="fig" id="fig1">
-      <figcaption><b>Figure 1.</b> Actual charge-off rate by predicted risk decile, for 162,570 LendingClub loans from 2014 that were held out of training.</figcaption>
-      <div class="plot" role="img" aria-label="Bar chart. The charge-off rate rises steadily from 3.6% in the safest decile to 26.8% in the riskiest, and the model's predictions sit close to each bar.">
-        <div class="g" style="bottom:100%"><span>30%</span></div>
-        <div class="g" style="bottom:66.667%"><span>20%</span></div>
-        <div class="g" style="bottom:33.333%"><span>10%</span></div>
-        <div class="g z" style="bottom:0"><span>0</span></div>
-        <div class="bars">
-          <div class="b" style="--h:11.89%;--p:12.76%" title="Decile 1: 3.6% actual, 3.8% predicted"><i></i><s></s><em>3.6%</em></div>
-          <div class="b" style="--h:21.55%;--p:20.48%" title="Decile 2: 6.5% actual, 6.1% predicted"><i></i><s></s><em>6.5%</em></div>
-          <div class="b" style="--h:27.58%;--p:26.21%" title="Decile 3: 8.3% actual, 7.9% predicted"><i></i><s></s><em>8.3%</em></div>
-          <div class="b" style="--h:34.12%;--p:31.48%" title="Decile 4: 10.2% actual, 9.4% predicted"><i></i><s></s><em>10.2%</em></div>
-          <div class="b" style="--h:39.84%;--p:36.85%" title="Decile 5: 12.0% actual, 11.1% predicted"><i></i><s></s><em>12.0%</em></div>
-          <div class="b" style="--h:44.86%;--p:42.79%" title="Decile 6: 13.5% actual, 12.8% predicted"><i></i><s></s><em>13.5%</em></div>
-          <div class="b" style="--h:54.40%;--p:49.67%" title="Decile 7: 16.3% actual, 14.9% predicted"><i></i><s></s><em>16.3%</em></div>
-          <div class="b" style="--h:61.96%;--p:58.19%" title="Decile 8: 18.6% actual, 17.5% predicted"><i></i><s></s><em>18.6%</em></div>
-          <div class="b" style="--h:71.99%;--p:69.46%" title="Decile 9: 21.6% actual, 20.8% predicted"><i></i><s></s><em>21.6%</em></div>
-          <div class="b" style="--h:89.36%;--p:91.23%" title="Decile 10: 26.8% actual, 27.4% predicted"><i></i><s></s><em>26.8%</em></div>
-        </div>
-      </div>
-      <div class="xa" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
-      <p class="xl" aria-hidden="true"><span>Safest tenth</span><span>Riskiest tenth</span></p>
-      <p class="cap">The riskiest tenth of loans charged off at 26.8%, 7.5 times the rate of the safest tenth. Bars show what happened; dots show the XGBoost model’s average prediction for each group.</p>
-    </figure>
   </div>
 </section>
 
 <style>
-.sec{padding-block:clamp(52px,7vw,100px);border-bottom:1px solid var(--rule)}
-h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;margin:0 0 clamp(28px,4vw,44px)}
-.proj{display:grid;gap:18px 48px;padding-block:clamp(30px,4vw,46px)}
-.proj + .proj{border-top:1px solid var(--rule)}
-.proj:first-of-type{padding-top:0}
-.proj:last-of-type{padding-bottom:0}
-.meta{font-size:14px;line-height:1.5;color:var(--mut)}
-.meta p{margin:0 0 6px}
-.meta b{display:block;color:var(--ink);font-weight:600}
-.proj h3{font-size:clamp(23px,2.5vw,29px);line-height:1.18;margin:0 0 14px;max-width:22em}
-.body > p{margin:0;font-size:17px;max-width:38em}
-.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:22px 32px;margin:28px 0 0;padding-top:22px;border-top:1px solid var(--rule);max-width:44em}
-.kf p{margin:0}
-.kf strong{display:block;font:500 clamp(29px,3vw,36px)/1.05 var(--serif);color:var(--acc);font-variant-numeric:lining-nums}
-.kf span{display:block;margin-top:8px;font-size:14px;line-height:1.45;color:var(--mut)}
-.links{display:flex;flex-wrap:wrap;gap:8px 26px;margin:24px 0 0;font-weight:500}
-.notes{font-size:14px;line-height:1.5;color:var(--mut);border-left:1px solid var(--rule);padding-left:16px;align-self:start;max-width:38em}
-.notes p{margin:0}
-.notes p + p{margin-top:12px}
-@media (min-width:720px){.proj{grid-template-columns:170px minmax(0,1fr)}.notes{grid-column:2}}
-@media (min-width:1060px){.proj{grid-template-columns:180px minmax(0,1fr) 230px}.notes{grid-column:3;margin-top:6px}}
-</style>
-<section class="sec" id="work">
-  <div class="in">
-    <h2>Selected work</h2>
-
-    <article class="proj">
-      <div class="meta">
-        <p><b>Personal project</b>December 2026</p>
-        <p>Python, SQL, XGBoost, React</p>
-      </div>
-      <div class="body">
-        <h3>Ranking default risk better than LendingClub’s own grades</h3>
-        <p>A probability-of-default pipeline for 320,563 LendingClub loans, built so every result is tested out of time: models were trained on 2011–12 loans, tuned and calibrated on 2013, and scored once on 2014 (<a href="#fig1">Figure 1</a>). It includes a weight-of-evidence scorecard, expected-loss estimates, approval simulations, PSI drift monitoring, automated tests and a live React dashboard.</p>
-        <div class="kf">
-          <p><strong>0.666</strong><span>ROC-AUC on 2014 loans, against 0.651 for LendingClub’s sub-grades</span></p>
-          <p><strong>2.7%</strong><span>gap between estimated and actual 2014 losses, using calibrated logistic regression</span></p>
-          <p><strong>33.4%</strong><span>of charge-offs screened out by approving the safest 80% of loans, while turning away 17.9% of loans that were repaid</span></p>
-        </div>
-        <p class="links"><a href="https://onkar627.github.io/Credit-Risk-Modeling/">Open the live dashboard</a><a href="https://github.com/Onkar627/Credit-Risk-Modeling">Read the code</a></p>
-      </div>
-      <aside class="notes" aria-label="Notes on the credit risk project">
-        <p>The XGBoost model uses the loan’s interest rate as an input. Without it, logistic regression reached 0.649.</p>
-        <p>Approval figures come from the logistic model and simulate decisions on loans LendingClub had already funded.</p>
-      </aside>
-    </article>
-
-    <article class="proj">
-      <div class="meta">
-        <p><b>Research, NUS</b>2025–2026</p>
-        <p>Python, multinomial logit, eye tracking</p>
-      </div>
-      <div class="body">
-        <h3>Measuring whether a decoy nudges travellers toward carbon-offset flights</h3>
-        <p>Working with Prof. Prateek Bansal, I fitted multinomial logit models to 11,268 flight choices from 3,756 survey respondents in Singapore, Germany, India, China and the United States. Adding a dominance-based attraction variable (Rooderkerk et al., 2011) improved model fit in all five countries (p &lt; 0.001). I also designed and tested a 180-trial eye-tracking experiment in SR Research Experiment Builder for EyeLink, with preregistered data-quality checks.</p>
-        <div class="kf">
-          <p><strong>56%</strong><span>lower average error in the predicted share of travellers choosing the fully offset flight</span></p>
-          <p><strong>+4.1 to 11.7</strong><span>points of out-of-sample McFadden’s ρ² across the five countries</span></p>
-        </div>
-      </div>
-      <aside class="notes" aria-label="Notes on the decoy study">
-        <p>Validated over 50 repeated 70/30 train–test splits by respondent. The effect was significant in every split.</p>
-        <p>The 56% is measured in sample; the ρ² gains are out of sample.</p>
-      </aside>
-    </article>
-
-    <article class="proj">
-      <div class="meta">
-        <p><b>NUS ST5229 Deep Learning</b>April 2026</p>
-        <p>PyTorch, Vision Transformer</p>
-      </div>
-      <div class="body">
-        <h3>Attention-guided masking for better image features</h3>
-        <p>In a four-person course project on masked autoencoders, I built the semantic-masking extension. Instead of hiding random patches during pretraining, the model hides the 75% of patches that a vision transformer’s attention ranks highest. Its features were better for classification even though its reconstruction loss was higher.</p>
-        <div class="kf">
-          <p><strong>40.94% to 46.60%</strong><span>CIFAR-10 linear-probe accuracy with random versus attention-guided masking, a gain of 5.66 points</span></p>
-        </div>
-        <p class="links"><a href="https://github.com/Onkar627/ST5229-Deep-Learning-Project">Read the code</a></p>
-      </div>
-      <aside class="notes" aria-label="Notes on the masked autoencoder project">
-        <p>Accuracy is reported at the final epoch rather than the best one, so the test set played no part in choosing it.</p>
-      </aside>
-    </article>
-  </div>
-</section>
-
-<style>
-.tl{list-style:none;margin:0;padding:0}
-.tl > li{display:grid;gap:6px 48px;padding-block:26px}
-.tl > li + li{border-top:1px solid var(--rule)}
-.tl > li:first-child{padding-top:0}
-.when{margin:0;font-size:14px;color:var(--mut);padding-top:6px;font-variant-numeric:tabular-nums}
-.tl h3{font-size:24px;line-height:1.2;margin:0}
-.org{margin:4px 0 0;color:var(--mut);font-size:15px}
-.tl ul{margin:14px 0 0;padding-left:18px;max-width:42em}
-.tl ul li{margin:6px 0}
-.tl ul li::marker{color:var(--acc)}
-@media (min-width:720px){.tl > li{grid-template-columns:170px minmax(0,1fr)}}
-@media (min-width:1060px){.tl > li{grid-template-columns:180px minmax(0,1fr)}}
+.xp{list-style:none;margin:0;padding:0}
+.xp > li{display:grid;gap:8px 48px;padding-block:34px;border-top:1px solid var(--rule)}
+.xp > li:first-child{border-top:0;padding-top:0}
+.xp > li:last-child{padding-bottom:0}
+.when{font-size:14.5px;color:var(--mut);margin:0;padding-top:4px;font-variant-numeric:tabular-nums}
+.org{margin:6px 0 0;color:var(--mut);font-size:15.5px}
+.xp ul{margin:16px 0 0;padding-left:18px;max-width:44em}
+.xp ul li{margin:7px 0}
+.xp ul li::marker{color:var(--mut)}
+@media (min-width:760px){.xp > li{grid-template-columns:210px minmax(0,1fr)}}
 </style>
 <section class="sec" id="experience">
-  <div class="in">
-    <h2>Experience</h2>
-    <ol class="tl" reversed>
+  <div class="wrap">
+    <div class="sec-head"><h2>Experience</h2></div>
+    <ol class="xp" reversed>
       <li>
         <p class="when">Nov 2025 – Nov 2026</p>
         <div>
           <h3>Research Assistant</h3>
           <p class="org">Behavioural Computational Science (BeCoS) Lab, National University of Singapore</p>
           <ul>
-            <li>Choice modelling, out-of-sample validation and experiment design for the decoy study above, supervised by Prof. Prateek Bansal.</li>
+            <li>Built and validated the choice models and designed the eye-tracking experiment for the decoy study above, supervised by Prof. Prateek Bansal.</li>
           </ul>
         </div>
       </li>
@@ -313,94 +346,127 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;margin:0 0 clamp(28px,4vw,44
 </section>
 
 <style>
-.two{display:grid;gap:56px 72px}
-.ed + .ed{margin-top:26px}
-.ed h3{font-size:23px;line-height:1.25;margin:0}
-.ed p{margin:4px 0 0;color:var(--mut);font-size:15px}
-.ed p.org{color:var(--ink);font-size:16px}
-.award{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--rule);font-size:15px}
-.sk{margin:0;display:grid;gap:2px 24px}
+.two{display:grid;gap:72px clamp(48px,7vw,104px)}
+.entry{padding:24px 0;border-top:1px solid var(--rule)}
+.entry:first-of-type{border-top:0;padding-top:0}
+.entry p{margin:6px 0 0;color:var(--mut);font-size:15.5px}
+.entry p.inst{color:var(--ink);font-size:16px}
+.award{margin:6px 0 0;padding-top:22px;border-top:1px solid var(--rule);font-size:15.5px}
+.sk{margin:0}
+.sk > div{display:grid;gap:4px 24px;padding:18px 0;border-top:1px solid var(--rule)}
+.sk > div:first-child{border-top:0;padding-top:0}
 .sk dt{font-weight:600;font-size:15px}
-.sk dd{margin:0 0 16px}
-@media (min-width:600px){.sk{grid-template-columns:150px minmax(0,1fr)}.sk dd{margin:0 0 16px}}
+.sk dd{margin:0}
+@media (min-width:600px){.sk > div{grid-template-columns:170px minmax(0,1fr)}}
 @media (min-width:920px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
 <section class="sec" id="education">
-  <div class="in two">
+  <div class="wrap two">
     <div>
-      <h2>Education</h2>
-      <div class="ed">
+      <div class="sec-head"><h2>Education</h2></div>
+      <div class="entry">
         <h3>MSc Statistics</h3>
-        <p class="org">National University of Singapore</p>
+        <p class="inst">National University of Singapore</p>
         <p>Aug 2025 – May 2027 (expected), CGPA 4.1/5</p>
-        <p>Machine learning, deep learning, data mining, time series analysis, network analysis</p>
+        <p>Coursework in machine learning, deep learning, data mining, time series analysis and network analysis</p>
       </div>
-      <div class="ed">
+      <div class="entry">
         <h3>B.Tech in IT and Mathematical Innovations</h3>
-        <p class="org">University of Delhi, with a minor in Management</p>
+        <p class="inst">University of Delhi, with a minor in Management</p>
         <p>Oct 2020 – Aug 2024, CGPA 9.01/10</p>
       </div>
       <p class="award">Selected for Amazon ML Summer School 2022, among the top 3,000 applicants.</p>
     </div>
     <div>
-      <h2>Skills</h2>
+      <div class="sec-head"><h2>Skills</h2></div>
       <dl class="sk">
-        <dt>Statistics</dt><dd>Discrete choice modelling, Bayesian inference, maximum likelihood, time series, credit scoring</dd>
-        <dt>Machine learning</dt><dd>PyTorch, scikit-learn, XGBoost, TensorFlow, Keras, Hugging Face Transformers</dd>
-        <dt>Languages and data</dt><dd>Python, R, SQL, Java, pandas, NumPy, Matplotlib, Seaborn, Git</dd>
-        <dt>Applications</dt><dd>FastAPI, Streamlit, LangChain</dd>
+        <div><dt>Statistics</dt><dd>Discrete choice modelling, Bayesian inference, maximum likelihood, time series, credit scoring</dd></div>
+        <div><dt>Machine learning</dt><dd>PyTorch, scikit-learn, XGBoost, TensorFlow, Keras, Hugging Face Transformers</dd></div>
+        <div><dt>Languages and data</dt><dd>Python, R, SQL, Java, pandas, NumPy, Matplotlib, Seaborn, Git</dd></div>
+        <div><dt>Applications</dt><dd>FastAPI, Streamlit, LangChain</dd></div>
       </dl>
     </div>
   </div>
 </section>
 
 <style>
-.contact{background:var(--band);color:#fff;border-bottom:0}
-.contact h2{color:#fff;margin-bottom:22px}
+.contact{background:var(--band);color:#fff;padding-block:clamp(64px,9vw,116px)}
+.contact .wrap{display:grid;gap:48px clamp(48px,7vw,104px);align-items:end}
+.contact h2{color:#fff}
 .contact :focus-visible{outline-color:#fff}
-.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0}
-.mail a{font:500 clamp(24px,4vw,40px)/1.15 var(--serif);color:#fff;text-underline-offset:7px;overflow-wrap:anywhere}
-#copy{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:500 15px/1 var(--sans);cursor:pointer}
+.lead{color:rgba(255,255,255,.8);margin:14px 0 0;font-size:17px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:30px 0 0}
+.mail a{font:500 clamp(22px,3.3vw,34px)/1.25 var(--serif);color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);overflow-wrap:anywhere}
+.mail a:hover{border-bottom-color:#fff}
+#copy{min-height:44px;padding:0 16px;border-radius:4px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:500 14.5px/1 var(--sans);cursor:pointer}
 #copy:hover{background:rgba(255,255,255,.12)}
-.cl{display:flex;flex-wrap:wrap;gap:10px 30px;margin:30px 0 0;font-weight:500}
-.cl a{color:#fff}
+.clinks a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:17px 0;border-top:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-weight:500}
+.clinks a:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.clinks a:hover{text-decoration:underline;text-underline-offset:4px}
+.clinks span{color:rgba(255,255,255,.7);font-weight:400;font-size:14px;text-align:right}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+@media (min-width:900px){.contact .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 </style>
-<section class="sec contact" id="contact">
-  <div class="in">
-    <h2>Email is the quickest way to reach me.</h2>
-    <p class="mail"><a id="addr" href="mailto:onkar.mahapatra@u.nus.edu">onkar.mahapatra@u.nus.edu</a><button id="copy" type="button">Copy address</button></p>
-    <p class="cl"><a href="https://www.linkedin.com/in/onkarmahapatra/">LinkedIn</a><a href="https://github.com/Onkar627">GitHub</a><a href="Onkar_Mahapatra_CV.pdf">CV (PDF)</a></p>
-    <p class="vh" id="copied" aria-live="polite"></p>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="lead">Email is the quickest way to reach me.</p>
+      <p class="mail"><a id="addr" href="mailto:onkar.mahapatra@u.nus.edu">onkar.mahapatra@u.nus.edu</a><button id="copy" type="button">Copy address</button></p>
+      <p class="vh" id="copied" aria-live="polite"></p>
+    </div>
+    <nav class="clinks" aria-label="Profiles and CV">
+      <a href="Onkar_Mahapatra_CV.pdf">Download CV <span>PDF, one page</span></a>
+      <a href="https://www.linkedin.com/in/onkarmahapatra/">LinkedIn <span>linkedin.com/in/onkarmahapatra</span></a>
+      <a href="https://github.com/Onkar627">GitHub <span>github.com/Onkar627</span></a>
+    </nav>
   </div>
 </section>
 </main>
 
 <style>
-.foot{padding-block:28px;font-size:14px;color:var(--mut)}
-.foot .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
-.foot p{margin:0}
+.ft{background:var(--band);color:rgba(255,255,255,.7);font-size:14px}
+.ft .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:26px;border-top:1px solid rgba(255,255,255,.14)}
+.ft p{margin:0}
 @media print{
-  .top,.cta,#copy,.skip{display:none!important}
+  .hd,.actions,#copy,.skip,.menu{display:none!important}
   body{font-size:11pt;color:#000;background:#fff}
   .sec,.hero{padding-block:18pt;border-color:#ccc}
-  .contact{background:none;color:#000}.contact *{color:#000!important}
+  .contact,.ft{background:none;color:#000}.contact *,.ft *{color:#000!important}
   a{color:#000}
 }
 </style>
-<footer class="foot">
-  <div class="in">
-    <p>Onkar Mahapatra, Singapore</p>
+<footer class="ft">
+  <div class="wrap">
+    <p>© Onkar Mahapatra</p>
     <p>Last updated December 2026</p>
   </div>
 </footer>
 
 <script>
 {
+  const menu = document.querySelector('.menu');
+  const nav = document.getElementById('nav');
+  const setOpen = (open) => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); };
+  menu.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+  const links = [...nav.querySelectorAll('a')];
+  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      const a = byId.get(en.target.id);
+      if (a) a.setAttribute('aria-current', 'location');
+    }
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
+
   const btn = document.getElementById('copy');
   const addr = document.getElementById('addr');
   const live = document.getElementById('copied');
-  const note = live.textContent;
   let timer;
   btn.addEventListener('click', async () => {
     clearTimeout(timer);
@@ -416,7 +482,7 @@ h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;margin:0 0 clamp(28px,4vw,44
       sel.addRange(range);
       btn.textContent = 'Selected, press Ctrl+C';
     }
-    timer = setTimeout(() => { btn.textContent = 'Copy address'; live.textContent = note; }, 2600);
+    timer = setTimeout(() => { btn.textContent = 'Copy address'; live.textContent = ''; }, 2600);
   });
 }
 </script>
