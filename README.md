@@ -12,7 +12,7 @@ Run `python3 -m http.server 8000` from the repository root and open [localhost](
 
 - Edit the introduction, project summaries, research, experience and education in `index.html`. Case study links use the section IDs `#credit`, `#choice` and `#masking`.
 - Update typography, spacing and responsive layouts in `style.css`. The three project illustrations share one compressed image, `work.webp`. These editorial illustrations are decorative. The case study charts show the reported results.
-- The interactive mathematical surfaces, mobile menu, case study dialogs and email button are in `portfolio.js`.
+- The interactive figures, mobile menu, case study dialogs and email button are in `portfolio.js`. Figure 01 shows a Gaussian mixture. Figure 02 ([coffee example](https://onkar627.github.io/#coffee)) uses [Starbucks hot cup sizes](https://www.starbucks.com/menu/product/406/hot) with hypothetical prices to illustrate the decoy effect. Figure 03 uses the [LendingClub approval simulation](https://github.com/Onkar627/Credit-Risk-Modeling#approval-strategy).
 - Replace `Onkar_Mahapatra_CV.pdf` when the CV changes. The social sharing image is `social.png`.
 
 Before publishing, check the mobile navigation, CV download, project links, keyboard controls and direct links to each study.

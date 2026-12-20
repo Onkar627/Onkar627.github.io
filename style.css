@@ -196,3 +196,69 @@ dialog button svg{transform:rotate(45deg)}
   .landscape{max-width:615px;justify-self:end}
   #projects{padding-top:32px}
 }
+
+/* Shared space for the Gaussian mixture and the two project demonstrations. */
+.landscape{container-type:inline-size}
+.scene{display:grid;align-items:center;min-height:69.84cqw}
+.option{margin:0 auto;width:90%;padding:12px 0;font-size:clamp(14px,2.55cqw,16px)}
+.option h2{font-size:clamp(25px,5.7cqw,38px);letter-spacing:-.055em;margin-top:8px}
+.option p{color:var(--soft);font-size:clamp(14px,2.55cqw,16px);line-height:1.5;text-wrap:pretty}
+.option button{padding:9px 13px;border:1px solid #b3bed2;border-radius:7px;font-size:clamp(13px,2.4cqw,15px);white-space:nowrap;font-weight:550;line-height:1.4;min-height:40px}
+.option button:hover{border-color:var(--blue);color:var(--blue)}
+.option button[aria-pressed=true],#toggle{background:var(--blue);color:white;border-color:var(--blue)}
+#toggle:hover{background:#1634b2}
+#toggle[aria-expanded=true]{background:transparent;color:var(--blue)}
+#toggle[aria-expanded=true]:hover{background:#edf1ff}
+.option .extra{margin:0}
+.demo-actions,.rate,.rate>div,.risks{display:flex;align-items:center}
+.demo-actions,.rate{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.demo-actions{margin-top:14px}
+.coffee-menu{
+  display:flex;justify-content:space-evenly;align-items:flex-end;list-style:none;
+  padding:0 0 14px;margin:2.5cqw 0 14px;border-bottom:1px solid var(--line);
+}
+.coffee-menu li{
+  display:grid;grid-template-rows:clamp(90px,20cqw,135px) auto auto auto;
+  align-items:end;justify-items:center;width:30%;line-height:1.35;
+}
+.coffee-menu svg{width:calc(var(--w) * .76);max-width:15.5cqw;height:var(--h);stroke:none}
+.coffee-menu strong{font-size:1.08em;font-weight:590;margin-top:6px}
+.coffee-menu span{font-size:.95em;color:var(--soft)}
+.coffee-menu b{font-size:1.24em;font-weight:620;color:var(--blue);margin-top:2px}
+#grande:not([hidden])+li b,#grande b{background:#e6ebff;padding-inline:12px;border-radius:6px}
+#explain{min-height:4.5em}
+#choice p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#loans .extra{margin-top:14px}
+.rate{margin:4cqw 0 3cqw}
+.rate strong{font-weight:540}
+.rate>div{gap:5px}
+.risks{gap:3cqw;align-items:start;border-block:1px solid var(--line);margin-bottom:3cqw;padding-block:2.7cqw;line-height:1.4}
+.risks>div{flex:1}
+.risks svg{width:100%;height:auto;display:block;stroke:none;margin-bottom:1cqw;fill:#d6dce9}
+.risks b{font-weight:570;display:block;letter-spacing:-.06em;font-size:clamp(22px,5.3cqw,36px);color:var(--blue)}
+.risks .filled{fill:var(--blue)}
+.risks>div+div .filled{fill:#172548}
+@container(max-width:500px){
+  .option{width:99%}
+  .option h2{font-size:clamp(23px,6.7cqw,30px)}
+  .option button{padding:8px 10px}
+  .option .extra{font-size:13px;gap:5px}
+  .option .label{font-size:clamp(10px,2.8cqw,12px);letter-spacing:.02em}
+  .rate{gap:6px}
+  .coffee-menu svg{max-width:64px}
+  .coffee-menu{padding-bottom:10px;margin:12px 0}
+}
+@container(max-width:365px){
+  .rate strong{width:100%}
+  #explain{min-height:4.5em}
+  .demo-actions{gap:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .option:not([hidden]),#grande:not([hidden]){animation:enter .25s ease-out}
+  @keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+.coffee-defs{position:absolute;width:0;height:0;overflow:hidden}
+@container(max-width:500px){
+  .coffee-menu svg{max-width:clamp(55px,16cqw,70px)}
+  #explain{min-height:3em}
+}

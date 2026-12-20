@@ -41,9 +41,9 @@
 }
 </script>
 
-<link rel="stylesheet" href="style.css">
-<noscript><style>.landscape{display:none}.hero{display:block}</style></noscript>
-<script src="portfolio.js" defer></script>
+<link rel="stylesheet" href="style.css?v=coffee1">
+<noscript><style>.landscape,.extra[href="#coffee"]{display:none}.hero{display:block}</style></noscript>
+<script src="portfolio.js?v=coffee1" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -82,12 +82,79 @@
       </div>
     </div>
     <figure class="landscape">
-      <canvas width="1260" height="880" aria-label="Gaussian mixture surface. Drag or use left and right arrow keys to rotate." tabindex="0" role="img"></canvas>
+      <div class="scene">
+        <canvas width="1260" height="880" aria-label="Gaussian mixture surface. Drag or use left and right arrow keys to rotate." tabindex="0" role="img"></canvas>
+        <div class="option" id="coffee" hidden>
+          <div class="label">Starbucks cup sizes · Hypothetical prices</div>
+          <h2>Which coffee would you order?</h2>
+          <svg class="coffee-defs" aria-hidden="true">
+            <defs>
+              <linearGradient id="paper">
+                <stop stop-color="#d2d9ee"/><stop offset=".28" stop-color="white"/>
+                <stop offset=".58" stop-color="#f7f8ff"/><stop offset="1" stop-color="#b4c2e1"/>
+              </linearGradient>
+              <linearGradient id="sleeve">
+                <stop stop-color="#1b3296"/><stop offset=".32" stop-color="#375efa"/>
+                <stop offset=".72" stop-color="#2449e9"/><stop offset="1" stop-color="#152990"/>
+              </linearGradient>
+              <linearGradient id="lid">
+                <stop stop-color="#101a32"/><stop offset=".3" stop-color="#465577"/>
+                <stop offset=".8" stop-color="#182644"/><stop offset="1" stop-color="#0e1731"/>
+              </linearGradient>
+              <symbol id="cup" viewBox="0 0 100 144" preserveAspectRatio="none">
+                <ellipse cx="52" cy="138" rx="37" ry="5" fill="#dce2f5"/>
+                <path d="M7 20 18 133Q50 143 82 133L93 20Z" fill="url(#paper)" stroke="#a6b3d4" stroke-width=".7"/>
+                <path d="M7 20Q50 32 93 20L92 28Q50 38 8 28Z" fill="#182644" opacity=".13"/>
+                <path d="M9 49Q50 59 91 49L85 104Q50 113 15 104Z" fill="url(#sleeve)"/>
+                <g fill="none" stroke="#fff" stroke-width="1.3">
+                  <path d="M12 74C34 93 38 54 59 71S78 77 89 70"/>
+                  <path d="M12 78C34 97 38 58 59 75S78 81 88 74"/>
+                  <path d="M13 82C34 101 38 62 59 79S78 85 88 78"/>
+                  <path d="M13 86C34 105 38 66 59 83S78 89 87 82"/>
+                </g>
+                <path d="M8 8Q49 -1 92 8L95 17 98 19V23Q50 34 2 23V19L5 17Z" fill="url(#lid)"/>
+                <ellipse cx="50" cy="8" rx="42" ry="5.5" fill="#263451" stroke="#566582" stroke-width="1"/>
+                <path d="M5 17Q50 26 95 17" stroke="#687392" stroke-width="1.2"/>
+              </symbol>
+            </defs>
+          </svg>
+          <ul class="coffee-menu" aria-label="Illustrative hot coffee menu">
+            <li style="--h:75%;--w:87%">
+              <svg aria-hidden="true"><use href="#cup"/></svg>
+              <strong>Tall</strong><span>12 fl oz</span><b>$4</b>
+            </li>
+            <li id="grande" style="--h:88%;--w:94%" hidden>
+              <svg aria-hidden="true"><use href="#cup"/></svg>
+              <strong>Grande</strong><span>16 fl oz</span><b>$5</b>
+            </li>
+            <li style="--h:100%;--w:100%">
+              <svg aria-hidden="true"><use href="#cup"/></svg>
+              <strong>Venti</strong><span>20 fl oz</span><b>$5</b>
+            </li>
+          </ul>
+          <p id="explain" aria-live="polite">Would you pay an extra dollar for a Venti? Make your choice, then add the middle size.</p>
+          <div class="demo-actions">
+            <button id="toggle" aria-expanded="false" aria-controls="grande">+ Add Grande</button>
+            <a href="#choice" class="extra">My flight study <svg><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="option" id="loans" hidden>
+          <div class="label">LendingClub · 2014 simulation</div>
+          <h2>Who gets turned away?</h2>
+          <div class="rate"><strong>Approval rate</strong><div role="group" aria-label="Share of lowest-risk loans approved"><button>70%</button><button aria-pressed="true">80%</button><button>90%</button><button>100%</button></div></div>
+          <div class="risks" aria-live="polite">
+            <div><svg viewBox="0 0 200 100" aria-hidden="true"></svg><b>33.4%</b> of charge-offs avoided</div>
+            <div><svg viewBox="0 0 200 100" aria-hidden="true"></svg><b>17.9%</b> of fully repaid loans declined</div>
+          </div>
+          <p>This simulation approves the lowest-risk <span id="percent">80%</span> of the loans LendingClub actually funded.</p>
+          <a class="extra" href="#credit">My credit risk study <svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
       <figcaption>
         <div aria-live="polite" aria-atomic="true"><span class="fig">Fig. 01</span> <span id="caption">Gaussian mixture</span></div>
         <div class="controls">
-          <button aria-label="Previous surface" id="prev"><svg class="left"><use href="#arrow"/></svg></button>
-          <button aria-label="Next surface" id="next"><svg><use href="#arrow"/></svg></button>
+          <button aria-label="Previous figure" id="prev"><svg class="left"><use href="#arrow"/></svg></button>
+          <button aria-label="Next figure" id="next"><svg><use href="#arrow"/></svg></button>
         </div>
       </figcaption>
     </figure>
@@ -109,8 +176,8 @@
         <div class="cover flight"></div>
         <div class="label">Behavioural research <i></i> NUS</div>
         <h3><a href="#choice">How travellers choose <svg><use href="#out"/></svg></a></h3>
-        <p>I analysed 11,268 flight choices across five countries to test how a third option changes demand for carbon offsets.</p>
-        <a class="extra" href="#choice">Research findings <svg><use href="#arrow"/></svg></a>
+        <p>Can a flight you’d never book change which ticket you buy? I tested the decoy effect across five countries.</p>
+        <a class="extra" href="#coffee">Try the coffee example <svg><use href="#arrow"/></svg></a>
       </article>
       <article>
         <div class="cover vision"></div>
@@ -126,7 +193,8 @@
     <div>
       <details open>
         <summary><span class="date">Nov 2025 – Nov 2026</span><strong>Research Assistant</strong>BeCoS Lab, National University of Singapore<svg><use href="#plus"/></svg></summary>
-        <p>I worked with Prof. Prateek Bansal to study how travellers weigh ticket prices against carbon offsets. I used Python to analyse 11,268 flight choices made by 3,756 people across five countries.</p>
+        <p>I worked with Prof. Prateek Bansal to study how travellers weigh ticket prices against carbon offsets. We asked whether adding a less attractive flight could make more people choose a fully offset ticket.</p>
+        <p>I used multinomial logit models to compare the strength of this decoy effect across five countries, drawing on 11,268 flight choices from 3,756 respondents. Accounting for the decoy reduced the average error in predicting the fully offset flight’s share by 56% in the study sample.</p>
         <p>I also designed and tested a 180-trial eye-tracking experiment to see what people look at when comparing flights.</p>
         <a class="extra" href="#choice">Explore the research <svg><use href="#arrow"/></svg></a>
       </details>
@@ -147,7 +215,7 @@
     <h2>About me</h2>
     <div>
       <p class="statement">I’m curious about how people make decisions.</p>
-      <p>At NUS, I studied whether a flight you’d never book could still change which ticket you buy. Imagine choosing between a cheaper flight and one with a full carbon offset. Would the second option look more appealing if a third flight cost the same as the second but offset only half the emissions?</p>
+      <p>At NUS, I studied how the options we see can change what we choose. Imagine deciding between a cheaper flight and one that offsets all its emissions. Would you be more likely to pay for the full offset if a third flight cost just as much but offset only half?</p>
       <p style="margin-top: 1em">For my credit risk project, I tested stricter lending rules on past loans. How many defaults could a lender have avoided? How many borrowers who repaid in full would have been turned away?</p>
       <h3 id="education" class="label">Education</h3>
       <div class="school"><strong>MSc in Statistics</strong><span class="date">Aug 2025 – May 2027 (expected)</span></div>
@@ -217,13 +285,18 @@
   <section class="study" id="choice">
     <div class="label">BeCoS Lab · NUS · 2025–26</div>
     <h2>How travellers choose</h2>
-    <p class="statement">Can adding a less attractive flight make more people choose a fully carbon-offset ticket?</p>
-    <p>Imagine choosing between a cheaper flight and a more expensive flight with a full carbon offset. A third flight costs as much as the second but offsets less. That comparison could make the fully offset flight more appealing. This is the decoy effect.</p>
-    <h3>Testing the effect</h3>
-    <p>I fitted multinomial logit models to 11,268 choices from 3,756 respondents in Singapore, Germany, India, China and the United States. The baseline used price and offset. I added a variable that measures how one option dominates another, following Rooderkerk et al. (2011).</p>
-    <p>Adding this variable reduced the average in-sample error in the predicted share choosing the fully offset flight by <b>56%</b>. Likelihood-ratio tests showed an improvement in all five countries (p &lt; 0.001).</p>
-    <h3>Testing on new respondents</h3>
-    <p>I kept each person’s choices together across 50 repeated 70/30 train–test splits. This stopped the same traveller from appearing in both sets. Out-of-sample McFadden’s ρ² improved by <b>4.1 to 11.7 percentage points</b> across countries.</p>
+    <p class="statement">Can an option you pass over change the one you pick?</p>
+    <h3>The decoy effect, over coffee</h3>
+    <p>Imagine a menu with Starbucks cup sizes and hypothetical prices. A Tall costs $4 and a Venti costs $5. Now add a $5 Grande. The Venti gives you four more fluid ounces than the Grande for the same price, while the Tall is still cheaper.</p>
+    <p>If adding the Grande increases the share of customers who choose the Venti, that’s the <b>decoy effect</b>. The comparison changes even though the Venti itself stays the same.</p>
+    <h3>From coffee to carbon offsets</h3>
+    <p>At NUS, I studied a similar comparison between flights. A ticket with a full carbon offset played the role of the Venti. The decoy ticket cost just as much but offset fewer emissions. Could that comparison persuade someone to choose the fully offset flight over a cheaper ticket?</p>
+    <h3>How I measured the effect</h3>
+    <p>I analysed <b>11,268 flight choices from 3,756 respondents</b> in Singapore, Germany, India, China and the United States. I fitted two multinomial logit models in Python for each country. This let me compare how the decoy influenced travellers’ choices across countries.</p>
+    <p>The first model used ticket price and the share of emissions offset. The second added a variable that captured when one flight offered a larger offset at the same or a lower price, following <a href="https://doi.org/10.1509/jmkr.48.4.767">Rooderkerk et al. (2011)</a>. I then checked which model came closer to the share of travellers who actually chose the fully offset ticket.</p>
+    <h3>What changed across countries?</h3>
+    <p>Adding the decoy measure improved model fit in all five countries (likelihood-ratio tests, p &lt; 0.001). Across countries, it reduced the average error in the predicted share choosing the fully offset flight by <b>56%</b> in the original sample.</p>
+    <p>I also tested both models on new respondents. In each of 50 random splits, I trained on 70% of people and tested on the other 30%, keeping each person’s choices together. The gain in out-of-sample McFadden’s ρ², a measure of model fit, ranged from <b>4.1 to 11.7 percentage points</b> across countries.</p>
     <h3>From choices to attention</h3>
     <p>To study what people look at while choosing, I designed and tested a 180-trial EyeLink experiment with preregistered data-quality checks. I conducted this work under Prof. Prateek Bansal at the Behavioural Computational Science Lab.</p>
   </section>

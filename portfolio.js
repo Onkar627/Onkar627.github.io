@@ -55,6 +55,13 @@ copy.onclick = async () => {
 // Keep study fragments usable as direct links and as regular text without JS.
 const dialog = $('dialog');
 const studies = $('#studies');
+let studyOrigin;
+// Capture the link before fragment navigation moves focus away from it.
+document.querySelectorAll('main a[href="#credit"], main a[href="#choice"], main a[href="#masking"]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) studyOrigin = link;
+  });
+});
 studies.hidden = typeof dialog.showModal === 'function';
 function showStudy() {
   if (!studies.hidden) return;
@@ -63,6 +70,7 @@ function showStudy() {
     if (dialog.open) dialog.close();
     return;
   }
+  if (studyOrigin?.hash !== location.hash) studyOrigin = null;
   study.querySelector('h2').id = 'study-title';
   dialog.append(study);
   dialog.showModal();
@@ -74,8 +82,14 @@ dialog.addEventListener('close', () => {
     study.querySelector('h2').removeAttribute('id');
     studies.append(study);
     if (location.hash === '#' + study.id) {
-      history.replaceState(null, '', location.pathname + location.search + '#projects');
+      let destination = '#projects';
+      if (studyOrigin?.closest('#coffee')) destination = '#coffee';
+      if (studyOrigin?.closest('#loans')) destination = '#top';
+      if (studyOrigin?.closest('#experience')) destination = '#experience';
+      history.replaceState(null, '', location.pathname + location.search + destination);
+      studyOrigin?.focus({preventScroll: true});
     }
+    studyOrigin = null;
   }
 });
 dialog.addEventListener('click', event => {
@@ -91,19 +105,11 @@ showStudy();
 // Draw the surface from back to front, hiding mesh lines behind each ridge.
 const canvas = $('canvas');
 const ctx = canvas.getContext('2d');
-const shapes = [
-  ['Gaussian mixture', (x,y) =>
-    Math.exp(-11*(x-.13)**2-7*(y+.24)**2) +
-    .60*Math.exp(-9*(x+.49)**2-11*(y-.24)**2) +
-    .37*Math.exp(-14*(x-.59)**2-10*(y-.37)**2)],
-  ['Radial sinc', (x,y) => {
-    const r = 11*Math.hypot(x,y);
-    return .18 + .78*(r ? Math.sin(r)/r : 1);
-  }],
-  ['Saddle surface', (x,y) => (.44 + .36*(x*x-y*y))]
-];
-let current = 0, angle = .69;
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let angle = .69;
+const gaussianMixture = (x,y) =>
+  Math.exp(-11*(x-.13)**2-7*(y+.24)**2) +
+  .60*Math.exp(-9*(x+.49)**2-11*(y-.24)**2) +
+  .37*Math.exp(-14*(x-.59)**2-10*(y-.37)**2);
 const blue = '#2449ed';
 function render(height) {
   const c = Math.cos(angle), s = Math.sin(angle);
@@ -149,25 +155,6 @@ function render(height) {
   }
 }
 let tween;
-function change(step) {
-  const from = shapes[current][1];
-  current = (current + step + shapes.length) % shapes.length;
-  const [name,to] = shapes[current];
-  $('#caption').textContent = name;
-  canvas.setAttribute('aria-label', name + ' surface. Drag or use left and right arrow keys to rotate.');
-  $('.fig').textContent = 'Fig. 0'+ (current+1);
-  cancelAnimationFrame(tween);
-  const start = performance.now();
-  function frame(now) {
-    const t = motion.matches ? 1 : Math.min(1, Math.max(0,(now-start)/520));
-    const a = .5-.5*Math.cos(t*Math.PI);
-    render((x,y) => from(x,y)*(1-a)+to(x,y)*a);
-    if (t<1) tween=requestAnimationFrame(frame);
-  }
-  tween=requestAnimationFrame(frame);
-}
-$('#prev').onclick = () => change(-1);
-$('#next').onclick = () => change(1);
 let drag;
 canvas.title = 'Drag horizontally to rotate';
 canvas.onkeydown = event => {
@@ -175,7 +162,7 @@ canvas.onkeydown = event => {
   event.preventDefault();
   angle += event.key === 'ArrowLeft' ? -.12 : .12;
   cancelAnimationFrame(tween);
-  render(shapes[current][1]);
+  render(gaussianMixture);
 };
 canvas.onpointerdown = event => {
   canvas.setPointerCapture(event.pointerId);
@@ -185,7 +172,80 @@ canvas.onpointermove = event => {
   if(!drag) return;
   angle = drag.start + 4*(event.clientX-drag.left)/canvas.clientWidth;
   cancelAnimationFrame(tween);
-  tween = requestAnimationFrame(() => render(shapes[current][1]));
+  tween = requestAnimationFrame(() => render(gaussianMixture));
 };
 canvas.onlostpointercapture = () => { drag = null; };
-render(shapes[0][1]);
+render(gaussianMixture);
+
+// The coffee menu demonstrates a comparison, without collecting visitor choices.
+const addSize = $('#toggle');
+const firstPrompt = $('#explain').textContent;
+addSize.addEventListener('click', () => {
+  const added = $('#grande').hidden;
+  $('#grande').hidden = !added;
+  addSize.setAttribute('aria-expanded', String(added));
+  addSize.textContent = added ? '− Remove Grande' : '+ Add Grande';
+  $('#explain').textContent = added
+    ? 'Venti gives you 4 fl oz more than Grande for the same $5. If adding Grande makes more people choose Venti, that’s the decoy effect.'
+    : firstPrompt;
+});
+
+// Retrospective approval simulation for the LendingClub 2014 cohort.
+// Each grid uses its own denominator, either charge-offs or fully repaid loans.
+const approvalResults = {
+  '70%': [46.4, 27.4],
+  '80%': [33.4, 17.9],
+  '90%': [18.5, 8.6],
+  '100%': [0, 0]
+};
+const rates = [...document.querySelectorAll('.rate button')];
+const grids = [...document.querySelectorAll('.risks svg')];
+const svgNS = 'http://www.w3.org/2000/svg';
+grids.forEach(grid => {
+  for (let i=0; i<100; i++) {
+    const dot = document.createElementNS(svgNS, 'circle');
+    dot.setAttribute('cx', 5 + 10*(i%20));
+    dot.setAttribute('cy', 10 + 20*Math.floor(i/20));
+    dot.setAttribute('r', 3.65);
+    grid.append(dot);
+  }
+});
+function selectRate(rate) {
+  rates.forEach(button => button.setAttribute('aria-pressed', String(button.textContent === rate)));
+  $('#percent').textContent = rate;
+  grids.forEach((grid, i) => {
+    const value = approvalResults[rate][i];
+    grid.nextElementSibling.textContent = value.toFixed(1)+'%';
+    Array.from(grid.children).forEach((dot, index) => {
+      dot.classList.toggle('filled', index < Math.round(value));
+    });
+  });
+}
+rates.forEach(button => button.addEventListener('click', () => selectRate(button.textContent)));
+selectRate('80%');
+
+const figures = [
+  [canvas, 'Gaussian mixture'],
+  [$('#coffee'), 'The decoy effect'],
+  [$('#loans'), 'Credit risk']
+];
+let figureIndex = 0;
+function showFigure(index) {
+  figureIndex = (index + figures.length) % figures.length;
+  figures.forEach(([element], i) => { element.hidden = i !== figureIndex; });
+  $('#caption').textContent = figures[figureIndex][1];
+  $('.fig').textContent = 'Fig. 0'+(figureIndex+1);
+  if (figureIndex !== 1 && location.hash === '#coffee') {
+    history.replaceState(null, '', location.pathname + location.search + '#top');
+  }
+}
+$('#prev').onclick = () => showFigure(figureIndex - 1);
+$('#next').onclick = () => showFigure(figureIndex + 1);
+function followFigureLink() {
+  if (location.hash !== '#coffee') return;
+  showFigure(1);
+  $('#coffee').scrollIntoView({block:'center'});
+  addSize.focus({preventScroll:true});
+}
+window.addEventListener('hashchange',followFigureLink);
+followFigureLink();
