@@ -17,14 +17,14 @@ a,button{color:inherit;text-decoration:none;transition:color .18s,background .18
 button{cursor:pointer;background:none;padding:0;border:0;font:inherit}
 svg{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .sprite,[hidden]{display:none!important}
-.left{transform:rotate(180deg)}.up{transform:rotate(-90deg)}.down{transform:rotate(90deg)}
+.up{transform:rotate(-90deg)}.down{transform:rotate(90deg)}
 .skip{position:fixed;top:-100px;left:16px;background:white;z-index:10;padding:12px}
 .skip:focus{top:8px}
 :focus-visible{outline:3px solid #d78200;outline-offset:4px}
 ::selection{background:#ced7ff;color:var(--ink)}
 .wrap{width:min(86%,1200px);margin:auto}
 header{position:sticky;top:0;z-index:5;background:rgba(250,250,248,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.bar,nav,.btn,.status,.status span,.actions,.actions a,figcaption,.controls,.controls button,.section-head,.section-head a,.extra,.social,.social a,.mail,.resources,.resources a,footer,footer a{display:flex;align-items:center}
+.bar,nav,.btn,.status,.status span,.actions,.actions a,.section-head,.section-head a,.extra,.social,.social a,.mail,.resources,.resources a,footer,footer a{display:flex;align-items:center}
 #menu{display:none}
 .bar{height:78px;font-size:14px;font-weight:510;gap:44px}
 .brand{margin-right:auto;font-size:30px;font-weight:795;line-height:1;letter-spacing:-.095em}
@@ -44,21 +44,17 @@ h1{font-size:clamp(70px,7.65vw,107px);line-height:.91;letter-spacing:-.066em;mar
 h1 span{margin-left:.015em}
 .role{font-weight:550;color:var(--blue);font-size:clamp(19px,1.67vw,24px);letter-spacing:-.04em;line-height:1.3}
 .bio{text-wrap:pretty;font-size:clamp(16px,1.26vw,18px);color:var(--soft);max-width:27em;margin-top:15px;line-height:1.65}
+.bio .hci{white-space:nowrap}
 .actions{gap:23px;margin-top:30px}
 .actions a:not(.btn){font-size:18px;padding-block:10px;justify-content:center}
 .actions a:last-child{font-size:19px}
 .primary{background:var(--blue);color:white;height:48px;padding:0 21px;gap:19px;font-size:15px}
 .primary:hover{background:#1634b2;color:white}
 .actions .primary{margin-right:8px}
-.landscape{width:102%;margin-left:0}
-canvas{display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y}
-canvas:active{cursor:grabbing}
-figcaption{margin:7px auto 0;gap:22px;justify-content:center;color:var(--soft);font:13px var(--mono)}
-.fig,.label{color:var(--blue);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
-.fig{padding-right:12px;border-right:1px solid #c2c4c9;margin-right:4px}
-.controls{gap:8px}
-.controls button,dialog button{border:1px solid #ced0d4;border-radius:50%;height:35px;width:35px;font-size:15px;justify-content:center}
-.controls button:hover,dialog button:hover{background:var(--blue);color:white;border-color:var(--blue)}
+.coffee-demo{width:102%;container-type:inline-size}
+.label{color:var(--blue);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+dialog button{border:1px solid #ced0d4;border-radius:50%;height:35px;width:35px;font-size:15px;justify-content:center}
+dialog button:hover{background:var(--blue);color:white;border-color:var(--blue)}
 .block{border-top:1px solid var(--line);padding:64px 0 83px}
 #projects{padding-top:40px}
 h2{font-size:clamp(40px,3.7vw,54px);line-height:1.08;letter-spacing:-.065em}
@@ -142,7 +138,7 @@ dialog button svg{transform:rotate(45deg)}
   .hero{grid-template-columns:50% 50%}h1{font-size:8vw}.actions{gap:16px}.role{font-size:17px}
   .bar,nav{gap:20px}.bar{height:72px}.btn{font-size:14px;padding-inline:14px}
   .status{font-size:12px;gap:12px}.bio{font-size:15px}
-  figcaption{font-size:12px;gap:12px}.split{display:block}.split h2{margin-bottom:30px}
+  .split{display:block}.split h2{margin-bottom:30px}
   .work{gap:38px;grid-template-columns:1fr}.work article{display:block;padding-left:46%}.cover{width:42%;position:absolute;left:0;top:2px}
   article .label{margin:0 0 8px}article p{max-width:none}
 }
@@ -154,13 +150,11 @@ dialog button svg{transform:rotate(45deg)}
   .bar:has(#menu:not([hidden])[aria-expanded=false]) nav{display:none}
   header:has(#menu[hidden]){position:relative;margin-bottom:175px}
   .hero{display:block;padding:42px 0 36px}
-  .intro,.landscape{max-width:510px;margin:auto}
-  .landscape{margin-top:20px;width:100%}
+  .intro,.coffee-demo{max-width:510px;margin:auto}
+  .coffee-demo{margin-top:20px;width:100%}
   h1{font-size:clamp(54px,16.7vw,88px);line-height:.94;margin:25px 0 14px}
   .role{font-size:clamp(16px,4.8vw,22px)}.bio{font-size:16px;margin-top:12px;max-width:none}
   .actions{margin-top:22px;gap:20px}.actions .primary{margin-right:3px;gap:12px;padding:0 16px;height:46px}
-  figcaption{margin-top:5px;gap:18px}.fig{font-size:11px}
-  .controls button{width:38px;height:38px}
   .block,#projects,#contact{padding:40px 0 50px}
   h2{font-size:clamp(31px,8.3vw,42px)}
   .section-head{margin-bottom:22px;align-items:baseline}.section-head a{font-size:12px;gap:3px}
@@ -176,14 +170,12 @@ dialog button svg{transform:rotate(45deg)}
 @media(max-width:385px){
   .section-head{align-items:start;flex-direction:column;gap:10px}
   .actions{gap:14px}.status{font-size:11px}
-  figcaption{gap:10px;font-size:11px}
-  .controls{gap:4px}.fig{padding-right:5px}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}*,*:after{transition:none!important}
 }
 @media print{
-  header,.landscape,.actions,.cover,dialog,#copy,footer{display:none}
+  header,.coffee-demo,.actions,.cover,dialog,#copy,footer{display:none}
   .wrap{width:100%}.hero,.split,.work{display:block;padding:16px 0}
   #contact{background:white}#contact,#contact p{color:black}article,details{break-inside:avoid}
   .work article{padding:12px 0}
@@ -194,59 +186,31 @@ dialog button svg{transform:rotate(45deg)}
 }
 @media(min-width:1051px) and (max-height:820px){
   .hero{padding-block:35px 40px}
-  .landscape{max-width:615px;justify-self:end}
+  .coffee-demo{max-width:615px;justify-self:end}
   #projects{padding-top:32px}
 }
 
-/* Shared space for the Gaussian mixture and the two project demonstrations. */
-.landscape{container-type:inline-size}
-.scene{display:grid;align-items:center;min-height:69.84cqw}
-.option{margin:0 auto;width:90%;padding:12px 0;font-size:clamp(14px,2.55cqw,16px)}
-.option h2{font-size:clamp(25px,5.7cqw,38px);letter-spacing:-.055em;margin-top:8px}
-.option p{color:var(--soft);font-size:clamp(14px,2.55cqw,16px);line-height:1.5;text-wrap:pretty}
-.option button{padding:9px 13px;border:1px solid #b3bed2;border-radius:7px;font-size:clamp(13px,2.4cqw,15px);white-space:nowrap;font-weight:550;line-height:1.4;min-height:40px}
-.option button:hover{border-color:var(--blue);color:var(--blue)}
-.option button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
-.option .extra{margin:0}
-.demo-actions,.rate,.rate>div,.risks{display:flex;align-items:center}
-.rate{justify-content:space-between;gap:10px;flex-wrap:wrap}
 #choice p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-#loans .extra{margin-top:14px}
-.rate{margin:4cqw 0 3cqw}
-.rate strong{font-weight:540}
-.rate>div{gap:5px}
-.risks{gap:3cqw;align-items:start;border-block:1px solid var(--line);margin-bottom:3cqw;padding-block:2.7cqw;line-height:1.4}
-.risks>div{flex:1}
-.risks svg{width:100%;height:auto;display:block;stroke:none;margin-bottom:1cqw;fill:#d6dce9}
-.risks b{font-weight:570;display:block;letter-spacing:-.06em;font-size:clamp(22px,5.3cqw,36px);color:var(--blue)}
-.risks .filled{fill:var(--blue)}
-.risks>div+div .filled{fill:#172548}
-@container(max-width:500px){
-  .option{width:99%}
-  .option h2{font-size:clamp(23px,6.7cqw,30px)}
-  .option button{padding:8px 10px}
-  .option .extra{font-size:13px;gap:5px}
-  .option .label{font-size:clamp(10px,2.8cqw,12px);letter-spacing:.02em}
-  .rate{gap:6px}
-}
-@container(max-width:365px){.rate strong{width:100%}}
 
+/* Two-round coffee choice demo */
 #coffee{
   --cup-height:clamp(132px,29cqw,194px);
   width:96%;
   text-align:center;
+  margin:0 auto;
+  font-size:clamp(14px,2.55cqw,16px);
   padding-block:8px 14px;
 }
 .quiz-heading{display:grid;justify-items:center}
-#coffee .label{justify-content:center;gap:10px}
+#coffee .label{justify-content:center}
 .progress{display:flex;gap:4px}
 .progress:before,.progress:after{content:'';width:21px;height:3px;background:var(--blue);border-radius:2px}
 .progress:after{background:#d2dcfd}
 #coffee[data-round="2"] .progress:after{background:var(--blue)}
 #coffee[data-round="3"] .progress{display:none}
-#coffee h2{font-size:clamp(25px,5.65cqw,39px);margin:12px 0 7px;text-wrap:balance}
+#coffee h2{font-size:clamp(25px,5.65cqw,39px);letter-spacing:-.055em;margin:12px 0 7px;text-wrap:balance}
 #coffee h2:focus{outline:none}
-#coffee p{line-height:1.45;text-wrap:balance}
+#coffee p{color:var(--soft);line-height:1.45;text-wrap:balance}
 #prompt{min-height:2.9em;max-width:48ch}
 .coffee-menu{
   display:flex;align-items:flex-end;justify-content:center;gap:3.2cqw;
@@ -281,12 +245,13 @@ dialog button svg{transform:rotate(45deg)}
   .cup:hover .cup-caption{background:#ecf0ff;border-color:var(--blue)}
 }
 .demo-actions{
-  padding-top:14px;border-top:1px solid var(--line);justify-content:space-between;
+  display:flex;align-items:center;padding-top:14px;border-top:1px solid var(--line);justify-content:space-between;
   gap:6px;margin:0 auto;width:94%;min-height:43px;
 }
 #price-note{font-size:clamp(12px,2.14cqw,14px);color:var(--soft)}
-#coffee #restart{padding:0 4px 0 0;border:0;display:flex;align-items:center;gap:7px;min-height:28px;font-size:14px}
-#coffee .extra{min-height:28px}
+#coffee #restart{font-weight:550;padding:0 4px 0 0;border:0;display:flex;align-items:center;gap:7px;min-height:28px;font-size:14px}
+#coffee .extra{min-height:28px;margin:0}
+#coffee button:hover{color:var(--blue)}
 #comparison{min-height:calc(var(--cup-height) + 3.6cqw + 78px);display:grid;align-content:center;gap:24px;padding-bottom:15px}
 .gaps{display:grid;grid-template-columns:repeat(2,1fr)}
 .gaps div{display:grid;justify-items:center}
@@ -297,6 +262,7 @@ dialog button svg{transform:rotate(45deg)}
 #insight{max-width:49ch;margin:auto}
 @container(max-width:500px){
   #coffee{width:100%;--cup-height:clamp(100px,33cqw,145px)}
+  #coffee .label{font-size:clamp(10px,2.8cqw,12px);letter-spacing:.02em}
   #coffee h2{font-size:clamp(22px,6.8cqw,30px)}
   #coffee .cup{width:31%;min-width:0}
   .coffee-menu{gap:2.2cqw;margin-bottom:18px}
@@ -311,6 +277,6 @@ dialog button svg{transform:rotate(45deg)}
   #price-note{max-width:12ch;text-align:left}
 }
 @media(prefers-reduced-motion:no-preference){
-  .option:not([hidden]),#grande:not([hidden]),#comparison:not([hidden]){animation:enter .25s ease-out}
+  #coffee,#grande:not([hidden]),#comparison:not([hidden]){animation:enter .25s ease-out}
   @keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 }

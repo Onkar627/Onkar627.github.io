@@ -84,7 +84,6 @@ dialog.addEventListener('close', () => {
     if (location.hash === '#' + study.id) {
       let destination = '#projects';
       if (studyOrigin?.closest('#coffee')) destination = '#coffee';
-      if (studyOrigin?.closest('#loans')) destination = '#top';
       if (studyOrigin?.closest('#experience')) destination = '#experience';
       history.replaceState(null, '', location.pathname + location.search + destination);
       studyOrigin?.focus({preventScroll: true});
@@ -101,81 +100,6 @@ dialog.addEventListener('click', event => {
 });
 window.addEventListener('hashchange',showStudy);
 showStudy();
-
-// Draw the surface from back to front, hiding mesh lines behind each ridge.
-const canvas = $('canvas');
-const ctx = canvas.getContext('2d');
-let angle = .69;
-const gaussianMixture = (x,y) =>
-  Math.exp(-11*(x-.13)**2-7*(y+.24)**2) +
-  .60*Math.exp(-9*(x+.49)**2-11*(y-.24)**2) +
-  .37*Math.exp(-14*(x-.59)**2-10*(y-.37)**2);
-const blue = '#2449ed';
-function render(height) {
-  const c = Math.cos(angle), s = Math.sin(angle);
-  const project = (x,y,z=0) => [315+213*(x*c-y*s),310+85*(x*s+y*c)-245*z];
-  ctx.setTransform(canvas.width/630,0,0,canvas.height/440,0,0);
-  ctx.clearRect(0,0,630,440);
-  ctx.lineJoin = 'round';
-  ctx.lineWidth = .89;
-  // Sparse background reference points.
-  ctx.fillStyle='#c6ccdb';
-  for(let x=15;x<630;x+=20) for(let y=30;y<410;y+=20) {
-    ctx.fillRect(x,y,1.2,1.2);
-  }
-  const N = 78;
-  let back;
-  const reverseX = s<0 ? -1:1, reverseY = c<0 ? -1:1;
-  for(let j=0;j<=N;j++) {
-    const y = (2*j/N-1)*reverseY;
-    const row = [];
-    for(let i=0;i<=N;i++) {
-      const x = (2*i/N-1)*reverseX;
-      row.push(project(x,y,height(x,y)));
-    }
-    if(back) {
-      ctx.beginPath();
-      ctx.moveTo(...row[0]);
-      for (let k=1;k<=N;k++) ctx.lineTo(...row[k]);
-      for (let k=N;k>=0;k--) ctx.lineTo(...back[k]);
-      ctx.closePath();
-      ctx.fillStyle='#f6f8ff';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(...row[0]);
-      for(let k=1;k<=N;k++) ctx.lineTo(...row[k]);
-      for(let k=0;k<=N;k++) {
-        ctx.moveTo(...row[k]);
-        ctx.lineTo(...back[k]);
-      }
-      ctx.strokeStyle=blue;
-      ctx.stroke();
-    }
-    back=row;
-  }
-}
-let tween;
-let drag;
-canvas.title = 'Drag horizontally to rotate';
-canvas.onkeydown = event => {
-  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
-  event.preventDefault();
-  angle += event.key === 'ArrowLeft' ? -.12 : .12;
-  cancelAnimationFrame(tween);
-  render(gaussianMixture);
-};
-canvas.onpointerdown = event => {
-  canvas.setPointerCapture(event.pointerId);
-  drag = {left:event.clientX, start:angle};
-};
-canvas.onpointermove = event => {
-  if(!drag) return;
-  angle = drag.start + 4*(event.clientX-drag.left)/canvas.clientWidth;
-  cancelAnimationFrame(tween);
-  tween = requestAnimationFrame(() => render(gaussianMixture));
-};
-canvas.onlostpointercapture = () => { drag = null; };
-render(gaussianMixture);
 
 // Keep both picks in memory on this page. No storage, analytics or network requests.
 const coffee = $('#coffee');
@@ -235,69 +159,15 @@ function resetCoffee() {
 }
 restart.addEventListener('click', resetCoffee);
 
-// Retrospective approval simulation for the LendingClub 2014 cohort.
-// Each grid uses its own denominator, either charge-offs or fully repaid loans.
-const approvalResults = {
-  '70%': [46.4, 27.4],
-  '80%': [33.4, 17.9],
-  '90%': [18.5, 8.6],
-  '100%': [0, 0]
-};
-const rates = [...document.querySelectorAll('.rate button')];
-const grids = [...document.querySelectorAll('.risks svg')];
-const svgNS = 'http://www.w3.org/2000/svg';
-grids.forEach(grid => {
-  for (let i=0; i<100; i++) {
-    const dot = document.createElementNS(svgNS, 'circle');
-    dot.setAttribute('cx', 5 + 10*(i%20));
-    dot.setAttribute('cy', 10 + 20*Math.floor(i/20));
-    dot.setAttribute('r', 3.65);
-    grid.append(dot);
-  }
-});
-function selectRate(rate) {
-  rates.forEach(button => button.setAttribute('aria-pressed', String(button.textContent === rate)));
-  $('#percent').textContent = rate;
-  grids.forEach((grid, i) => {
-    const value = approvalResults[rate][i];
-    grid.nextElementSibling.textContent = value.toFixed(1)+'%';
-    Array.from(grid.children).forEach((dot, index) => {
-      dot.classList.toggle('filled', index < Math.round(value));
-    });
-  });
-}
-rates.forEach(button => button.addEventListener('click', () => selectRate(button.textContent)));
-selectRate('80%');
-
-const figures = [
-  [coffee, 'Coffee choices'],
-  [canvas, 'Gaussian mixture'],
-  [$('#loans'), 'Credit risk']
-];
-let figureIndex = 0;
-function showFigure(index) {
-  figureIndex = (index + figures.length) % figures.length;
-  figures.forEach(([element], i) => { element.hidden = i !== figureIndex; });
-  $('#caption').textContent = figures[figureIndex][1];
-  $('.fig').textContent = 'Fig. 0'+(figureIndex+1);
-  if (['#coffee', '#gaussian', '#loans'].includes(location.hash) &&
-      location.hash !== '#' + figures[figureIndex][0].id) {
-    history.replaceState(null, '', location.pathname + location.search + '#top');
-  }
-}
-$('#prev').onclick = () => showFigure(figureIndex - 1);
-$('#next').onclick = () => showFigure(figureIndex + 1);
-function followFigureLink() {
-  const index = figures.findIndex(([element]) => '#' + element.id === location.hash);
-  if (index === -1) return;
-  showFigure(index);
-  figures[index][0].scrollIntoView({block:'center'});
-  [question, canvas, $('.rate button[aria-pressed="true"]')][index].focus({preventScroll:true});
-}
+// Let people replay the example from the flight project or open it directly.
 $('article a[href="#coffee"]').addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  showFigure(0);
   resetCoffee();
 });
-window.addEventListener('hashchange',followFigureLink);
-followFigureLink();
+function followCoffeeLink() {
+  if (location.hash !== '#coffee') return;
+  coffee.scrollIntoView({block:'center'});
+  question.focus({preventScroll:true});
+}
+window.addEventListener('hashchange', followCoffeeLink);
+followCoffeeLink();
